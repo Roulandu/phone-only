@@ -1,0 +1,31 @@
+#!/bin/sh
+# 提交信息门禁（GATE-CMT-001）。与 CI 复用 scripts/verify.ps1，不在这里另写规则。
+# 需要 PowerShell 7；未安装时以退出码 2 阻断提交并说明原因，绝不静默放行。
+set -e
+
+root="$(git rev-parse --show-toplevel)"
+
+if command -v pwsh >/dev/null 2>&1; then
+  PS_BIN="pwsh"
+elif command -v pwsh.exe >/dev/null 2>&1; then
+  PS_BIN="pwsh.exe"
+else
+  echo "[phone-only] 未找到 PowerShell 7（pwsh），无法执行提交信息门禁。" >&2
+  echo "[phone-only] Windows 安装方式：winget install --id Microsoft.PowerShell --scope user" >&2
+  exit 2
+fi
+
+if [ ! -f "$root/scripts/verify.ps1" ]; then
+  echo "[phone-only] 缺少 $root/scripts/verify.ps1" >&2
+  exit 2
+fi
+
+"$PS_BIN" -NoProfile -ExecutionPolicy Bypass -File "$root/scripts/verify.ps1" commit-msg -RepoRoot "$root" -File "$1"
+status=$?
+
+if [ $status -eq 1 ]; then
+  echo "" >&2
+  echo "[phone-only] 提交信息不符合规范，已阻断。格式与示例见 00-项目文档/05-开发规范/02-中文提交与变更记录规范.md" >&2
+fi
+
+exit $status

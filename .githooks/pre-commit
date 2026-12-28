@@ -1,0 +1,25 @@
+#!/bin/sh
+# 提交前证据预检：按暂存差异算出命中的门禁并实际执行。与 CI 复用同一入口。
+set -e
+
+root="$(git rev-parse --show-toplevel)"
+
+if command -v pwsh >/dev/null 2>&1; then
+  PS_BIN="pwsh"
+elif command -v pwsh.exe >/dev/null 2>&1; then
+  PS_BIN="pwsh.exe"
+else
+  echo "[phone-only] 未找到 PowerShell 7（pwsh），无法执行提交前预检。" >&2
+  echo "[phone-only] Windows 安装方式：winget install --id Microsoft.PowerShell --scope user" >&2
+  exit 2
+fi
+
+"$PS_BIN" -NoProfile -ExecutionPolicy Bypass -File "$root/scripts/verify.ps1" precheck -RepoRoot "$root"
+status=$?
+
+if [ $status -eq 1 ]; then
+  echo "" >&2
+  echo "[phone-only] 暂存内容存在门禁违规，已阻断。先补齐再提交，例外须按门禁文档登记。" >&2
+fi
+
+exit $status
