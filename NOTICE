@@ -1,0 +1,40 @@
+phone-only
+Copyright 2026 Roulandu
+
+本仓库的实现与文档在设计与调研中参考了下列开源项目。截至本 NOTICE 最近一次更新，
+本仓库未复制、修改或链接这些项目的任何源码，因此下列许可条款不构成派生作品义务；
+在此声明仅用于说明来源、便于审计与未来可能的上游融合。
+
+参考项目
+--------------------------------------------------------------------
+1. Mika — 端侧 Android agent
+   Copyright of its authors
+   项目地址: https://github.com/wangzan101/Mika
+   许可证:   Apache License 2.0 (SPDX: Apache-2.0)
+   用途:     无障碍驱动的「背景屏」agent 交互形态参考；本仓库仅借鉴公开的产品与
+             架构思路，未使用其代码。
+
+2. llama.cpp / ggml — 计划采用的推理引擎
+   Copyright of its authors
+   项目地址: https://github.com/ggml-org/llama.cpp
+   许可证:   MIT License (SPDX: MIT)
+   用途:     M1 里程碑计划通过其官方 Android 绑定 examples/llama.android 接入
+             GGUF 模型的端侧推理。接入时本仓库将随产物分发其许可证副本。
+
+3. MNN — 预留的 NPU(QNN/Hexagon) 加速引擎实现位
+   Copyright Alibaba Group
+   项目地址: https://github.com/alibaba/MNN
+   许可证:   Apache License 2.0 (SPDX: Apache-2.0)
+   用途:     作为推理引擎契约的第二个实现候选，当前未引入其代码。
+
+许可全文
+--------------------------------------------------------------------
+Apache License 2.0 全文见本仓库 LICENSE 文件。
+MIT License 全文见上游仓库 https://github.com/ggml-org/llama.cpp/blob/master/LICENSE 。
+
+模型资产
+--------------------------------------------------------------------
+本仓库不分发任何模型权重。用户自行获取的 GGUF / MNN 模型受各自上游许可约束，
+其合规责任由获取者承担，登记要求见
+00-项目文档/07-发布与运维/01-构建与发布流程.md 与
+00-项目文档/08-变更与治理/03-技术债记录.md 的 TD-004。

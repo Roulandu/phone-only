@@ -1,0 +1,28 @@
+# 全仓库统一按 LF 落盘，避免 Windows 与 CI runner 换行差异影响门禁可复现性
+* text=auto eol=lf
+
+# 文本类型显式声明，供语言统计与差异渲染使用
+*.md   text eol=lf
+*.kt   text eol=lf
+*.kts  text eol=lf
+*.ps1  text eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.java text eol=lf
+*.xml  text eol=lf
+
+# 二进制：不做换行转换、不做文本差异
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.webp   binary
+*.gif    binary
+*.so     binary
+*.aar    binary
+*.jar    binary
+*.apk    binary
+*.aab    binary
+*.gguf   binary
+*.mnn    binary
+*.mp4    binary

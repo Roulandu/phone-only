@@ -1,0 +1,42 @@
+# 验证证据：本地运行产物，入库的只有 00-项目文档/08-变更与治理/02-验证记录/ 下的人工记录
+/reports/
+/precheck/
+*.log
+
+# 模型资产：端侧权重体积巨大且受上游许可约束，一律不入库
+*.gguf
+*.ggml
+*.mnn
+*.onnx
+*.tflite
+*.task
+*.bin
+models/
+model-cache/
+*.safetensors
+
+# Android / Gradle
+*.apk
+*.aab
+*.ap_
+*.dex
+build/
+out/
+.gradle/
+.cxx/
+captures/
+local.properties
+*.keystore
+*.jks
+keystore.properties
+
+# IDE
+.idea/
+*.iml
+.fleet/
+.vscode/
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
