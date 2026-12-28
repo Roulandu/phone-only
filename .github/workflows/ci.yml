@@ -1,0 +1,175 @@
+name: 持续集成
+
+# 本仓库不使用 Pull Request 作为开发或验收入口：候选通过分支推送、手动触发与每周定时进入门禁。
+on:
+  push:
+    branches:
+      - '**'
+  workflow_dispatch:
+  schedule:
+    - cron: '30 18 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  规范门禁:
+    name: 规范门禁（文档 / 记录 / 模块清单 / CI 配置）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 校验统一验证入口存在
+        shell: pwsh
+        run: |
+          if (-not (Test-Path scripts/verify.ps1)) { Write-Host '缺少 scripts/verify.ps1'; exit 2 }
+          $PSVersionTable.PSVersion | Out-String | Write-Host
+
+      - name: actionlint 校验工作流
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="1.7.7"
+          curl -fsSL -o /tmp/actionlint.tgz "https://github.com/rhysd/actionlint/releases/download/v${version}/actionlint_${version}_linux_amd64.tar.gz"
+          tar -xzf /tmp/actionlint.tgz -C /tmp actionlint
+          /tmp/actionlint -version
+          /tmp/actionlint -color=never .github/workflows/
+
+      - name: 运行全部规范门禁
+        shell: pwsh
+        run: pwsh scripts/verify.ps1 all
+
+      - name: 归档验证报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 报告-规范门禁
+          path: reports/
+          if-no-files-found: error
+          retention-days: 90
+
+  门禁自检:
+    name: 门禁判别力自检（正反用例）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 运行 selftest
+        shell: pwsh
+        run: pwsh scripts/verify.ps1 selftest
+
+      - name: 归档自检报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 报告-门禁自检
+          path: reports/
+          if-no-files-found: error
+          retention-days: 90
+
+  提交信息校验:
+    name: 中文提交规范校验
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+
+      - name: 计算待校验提交区间
+        id: range
+        shell: pwsh
+        run: |
+          $before = '${{ github.event.before }}'
+          $sha = '${{ github.sha }}'
+          $range = ''
+          if ($before -match '^[0-9a-f]{40}$' -and $before -notmatch '^0+$') {
+            & git cat-file -e "$before^{commit}" 2>$null
+            if ($LASTEXITCODE -eq 0) { $range = "$before..$sha" }
+          }
+          if ([string]::IsNullOrWhiteSpace($range)) {
+            & git rev-parse --verify -q 'HEAD~9' | Out-Null
+            $range = if ($LASTEXITCODE -eq 0) { 'HEAD~9..HEAD' } else { 'HEAD' }
+          }
+          Write-Host "本次校验区间：$range"
+          "value=$range" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: 运行提交信息门禁
+        shell: pwsh
+        run: pwsh scripts/verify.ps1 commit-msg -Range "${{ steps.range.outputs.value }}"
+
+      - name: 归档提交信息报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 报告-提交信息
+          path: reports/
+          if-no-files-found: error
+          retention-days: 90
+
+  交付汇总:
+    name: 交付汇总（绑定候选 SHA）
+    needs: [规范门禁, 门禁自检, 提交信息校验]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下载全部报告
+        uses: actions/download-artifact@v4
+        with:
+          path: 归档
+
+      - name: 核对证据完整与版本匹配
+        shell: pwsh
+        run: |
+          $candidate = '${{ github.sha }}'
+          $required = @('verify-all.json', 'verify-selftest.json', 'verify-commit-msg.json')
+          $found = @{}
+          Get-ChildItem -LiteralPath '归档' -Recurse -File -Filter 'verify-*.json' | ForEach-Object {
+            $found[$_.Name] = $_.FullName
+          }
+          $problems = [System.Collections.Generic.List[string]]::new()
+          foreach ($name in $required) {
+            if (-not $found.ContainsKey($name)) { $problems.Add("缺少报告 $name（漏跑或报告未归档）"); continue }
+            $report = Get-Content -LiteralPath $found[$name] -Raw | ConvertFrom-Json
+            if ($report.repositorySha -ne $candidate) {
+              $problems.Add("$name 绑定的是 $($report.repositorySha)，与候选 $candidate 不一致（旧证据不可复用）")
+            }
+            if ($report.exitCode -ne 0) {
+              $problems.Add("$name 退出码 $($report.exitCode)，发现 $($report.totals.findings) 项违规")
+            }
+          }
+          $jobStatus = '${{ needs.规范门禁.result }}|${{ needs.门禁自检.result }}|${{ needs.提交信息校验.result }}'
+          foreach ($token in $jobStatus.Split('|')) {
+            if ($token -notin @('success', 'skipped')) { $problems.Add("自动任务原始结果未通过：$token（保持原状态，不用重试掩盖）") }
+          }
+          $summary = [ordered]@{
+            candidateSha   = $candidate
+            runId          = '${{ github.run_id }}'
+            attempt        = '${{ github.run_attempt }}'
+            ref            = '${{ github.ref_name }}'
+            rawJobResults  = $jobStatus
+            reportsFound   = @($found.Keys | Sort-Object)
+            problems       = @($problems)
+            deliveryVerdict = if ($problems.Count -eq 0) { '通过' } else { '未通过' }
+            manualGateNote = 'GATE-DEV-001 真机验证与 GATE-NET-001 零出网扫描本轮不适用或待落地，因此本汇总只判定自动任务，不宣称全部验收完成'
+          }
+          $summary | ConvertTo-Json -Depth 6 | Out-File -FilePath '交付汇总.json' -Encoding utf8NoBOM
+          $summary | ConvertTo-Json -Depth 6 | Out-File -FilePath "${env:GITHUB_STEP_SUMMARY}" -Encoding utf8NoBOM
+          if ($problems.Count -gt 0) {
+            $problems | ForEach-Object { Write-Host "[未通过] $_" }
+            exit 1
+          }
+          Write-Host "交付汇总通过：候选 $candidate 的自动门禁全部有有效报告且退出码为 0。"
+
+      - name: 归档交付汇总
+        uses: actions/upload-artifact@v4
+        with:
+          name: 交付汇总
+          path: 交付汇总.json
+          if-no-files-found: error
+          retention-days: 90

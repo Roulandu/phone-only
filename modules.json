@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "project": "phone-only",
+  "description": "机器可读模块清单。本文件是门禁 GATE-MOD-001 的事实源：职责、路径归属、允许依赖、必跑测试与关联文档以这里为准，说明文档见 00-项目文档/02-架构设计/02-模块边界与依赖规则.md。",
+  "statusLegend": {
+    "active": "已有落盘代码，路径必须存在且被本清单覆盖",
+    "planned": "仅有设计声明，对应路径在磁盘上不得存在"
+  },
+  "modules": [
+    {
+      "id": "MOD-001",
+      "name": "core-agent",
+      "status": "planned",
+      "milestone": "M1",
+      "responsibility": "任务规划、循环控制、技能模板匹配、动作后校验判定；纯 Kotlin，不依赖 Android",
+      "paths": ["core/"],
+      "publicEntry": ["core/src/main/kotlin/com/phoneonly/core/AgentPlanner.kt"],
+      "allowedDependencies": ["MOD-002", "MOD-006"],
+      "forbidden": ["android.*", "llama.cpp 或 MNN 符号", "任何网络客户端"],
+      "requiredTests": ["REG-002", "REG-004"],
+      "docs": [
+        "00-项目文档/02-架构设计/01-总体架构.md",
+        "00-项目文档/02-架构设计/02-模块边界与依赖规则.md",
+        "00-项目文档/02-架构设计/05-架构决策/0003-动作空间与受限解码.md"
+      ],
+      "owner": "Roulandu",
+      "changeRefs": ["CHG-20261228-001"]
+    },
+    {
+      "id": "MOD-002",
+      "name": "engine-contract",
+      "status": "planned",
+      "milestone": "M1",
+      "responsibility": "InferenceEngine 接口、生成事件与错误模型、资源参数定义、契约测试",
+      "paths": ["engine-api/"],
+      "publicEntry": ["engine-api/src/main/kotlin/com/phoneonly/engine/InferenceEngine.kt"],
+      "allowedDependencies": [],
+      "forbidden": ["任何推理引擎实现", "android.*"],
+      "requiredTests": ["REG-005"],
+      "docs": [
+        "00-项目文档/02-架构设计/03-推理引擎接入契约.md",
+        "00-项目文档/02-架构设计/05-架构决策/0002-推理引擎选型与集成方式.md"
+      ],
+      "owner": "Roulandu",
+      "changeRefs": ["CHG-20261228-001"]
+    },
+    {
+      "id": "MOD-003",
+      "name": "engine-llamacpp",
+      "status": "planned",
+      "milestone": "M1",
+      "responsibility": "llama.cpp 官方 Android 绑定的适配实现（进程内推理、GBNF 语法、取消与超时、资源上限映射）",
+      "paths": ["engine-llamacpp/"],
+      "publicEntry": ["engine-llamacpp/src/main/kotlin/com/phoneonly/engine/llamacpp/LlamaCppEngine.kt"],
+      "allowedDependencies": ["MOD-002"],
+      "forbidden": ["core-agent 内部实现", "UI 依赖", "非回环网络访问"],
+      "requiredTests": ["REG-002", "REG-003", "REG-005"],
+      "docs": [
+        "00-项目文档/02-架构设计/03-推理引擎接入契约.md",
+        "00-项目文档/02-架构设计/05-架构决策/0004-KV缓存与上下文预算.md"
+      ],
+      "owner": "Roulandu",
+      "changeRefs": ["CHG-20261228-001"]
+    },
+    {
+      "id": "MOD-004",
+      "name": "engine-mnn",
+      "status": "planned",
+      "milestone": "M3",
+      "responsibility": "MNN + QNN/NPU 适配实现，作为可选增益，需与 CPU/GPU 回退并存",
+      "paths": ["engine-mnn/"],
+      "publicEntry": ["engine-mnn/src/main/kotlin/com/phoneonly/engine/mnn/MnnEngine.kt"],
+      "allowedDependencies": ["MOD-002"],
+      "forbidden": ["core-agent 内部实现", "engine-llamacpp", "未登记的厂商云端依赖"],
+      "requiredTests": ["REG-003", "REG-005"],
+      "docs": [
+        "00-项目文档/02-架构设计/03-推理引擎接入契约.md",
+        "00-项目文档/02-架构设计/05-架构决策/0002-推理引擎选型与集成方式.md"
+      ],
+      "owner": "Roulandu",
+      "changeRefs": ["CHG-20261228-001"]
+    },
+    {
+      "id": "MOD-005",
+      "name": "agent-gui",
+      "status": "planned",
+      "milestone": "M2",
+      "responsibility": "屏幕感知（截图与无障碍节点树压缩为带序号快照）、六原语动作执行、界面稳定等待",
+      "paths": ["agent-gui/"],
+      "publicEntry": [
+        "agent-gui/src/main/kotlin/com/phoneonly/gui/ScreenPerceptor.kt",
+        "agent-gui/src/main/kotlin/com/phoneonly/gui/ActionExecutor.kt"
+      ],
+      "allowedDependencies": ["MOD-001"],
+      "forbidden": ["直接调用推理引擎", "上传任何屏幕数据", "自动点击权限确认弹窗"],
+      "requiredTests": ["REG-002", "REG-004", "REG-006"],
+      "docs": [
+        "00-项目文档/02-架构设计/01-总体架构.md",
+        "00-项目文档/02-架构设计/05-架构决策/0003-动作空间与受限解码.md",
+        "00-项目文档/02-架构设计/05-架构决策/0005-离线优先交互形态.md"
+      ],
+      "owner": "Roulandu",
+      "changeRefs": ["CHG-20261228-001"]
+    },
+    {
+      "id": "MOD-006",
+      "name": "memory-vault",
+      "status": "planned",
+      "milestone": "M2",
+      "responsibility": "任务历史、技能模板与偏好的本地加密存储；导出与备份控制",
+      "paths": ["memory/"],
+      "publicEntry": ["memory/src/main/kotlin/com/phoneonly/memory/Vault.kt"],
+      "allowedDependencies": [],
+      "forbidden": ["云备份通道", "明文落盘", "日志写入屏幕文本"],
+      "requiredTests": ["REG-007"],
+      "docs": [
+        "00-项目文档/02-架构设计/04-零出网与隐私自证设计.md",
+        "00-项目文档/01-项目与需求/04-平台能力与支持范围.md"
+      ],
+      "owner": "Roulandu",
+      "changeRefs": ["CHG-20261228-001"]
+    },
+    {
+      "id": "MOD-007",
+      "name": "egress-guard",
+      "status": "planned",
+      "milestone": "M1",
+      "responsibility": "零出网自证：依赖与制品扫描、AndroidManifest 权限核对、运行期连接审计、出网台账一致性",
+      "paths": ["egress-guard/", "egress-ledger.json"],
+      "publicEntry": ["egress-guard/src/main/kotlin/com/phoneonly/egress/EgressAudit.kt"],
+      "allowedDependencies": [],
+      "forbidden": ["引入网络库", "把扫描逻辑放进业务模块"],
+      "requiredTests": ["REG-001", "REG-008"],
+      "docs": [
+        "00-项目文档/02-架构设计/04-零出网与隐私自证设计.md",
+        "00-项目文档/06-测试与质量/03-质量门禁与例外规则.md"
+      ],
+      "owner": "Roulandu",
+      "changeRefs": ["CHG-20261228-001"]
+    },
+    {
+      "id": "MOD-008",
+      "name": "app-shell",
+      "status": "planned",
+      "milestone": "M1",
+      "responsibility": "Compose 界面、前台服务、通知渠道、无障碍授权引导、引擎装配入口",
+      "paths": ["app/"],
+      "publicEntry": [
+        "app/src/main/kotlin/com/phoneonly/MainActivity.kt",
+        "app/src/main/kotlin/com/phoneonly/AgentForegroundService.kt"
+      ],
+      "allowedDependencies": ["MOD-001", "MOD-003", "MOD-005", "MOD-006"],
+      "forbidden": ["直接依赖具体引擎实现而绕过装配入口", "统计埋点", "崩溃上报 SDK"],
+      "requiredTests": ["REG-006", "REG-008"],
+      "docs": [
+        "00-项目文档/02-架构设计/01-总体架构.md",
+        "00-项目文档/02-架构设计/05-架构决策/0005-离线优先交互形态.md",
+        "00-项目文档/07-发布与运维/01-构建与发布流程.md"
+      ],
+      "owner": "Roulandu",
+      "changeRefs": ["CHG-20261228-001"]
+    },
+    {
+      "id": "MOD-009",
+      "name": "tooling-verify",
+      "status": "active",
+      "milestone": "M0",
+      "responsibility": "统一验证入口、分项检查器、正反用例夹具；M0 阶段的已实现代码模块",
+      "paths": ["scripts/"],
+      "publicEntry": ["scripts/verify.ps1"],
+      "allowedDependencies": [],
+      "forbidden": ["依赖业务模块", "依赖仓库外的私有服务", "返回未经执行的通过结论"],
+      "requiredTests": [],
+      "selfTest": "pwsh scripts/verify.ps1 selftest",
+      "docs": [
+        "00-项目文档/06-测试与质量/03-质量门禁与例外规则.md",
+        "00-项目文档/06-测试与质量/05-持续集成与交付门禁.md",
+        "00-项目文档/05-开发规范/04-代码质量与技术债规范.md"
+      ],
+      "owner": "Roulandu",
+      "changeRefs": ["CHG-20261228-001"]
+    },
+    {
+      "id": "MOD-010",
+      "name": "repo-governance",
+      "status": "active",
+      "milestone": "M0",
+      "responsibility": "仓库治理配置：CI 工作流、Git hooks、模块清单与许可证文件的归属与一致性",
+      "paths": [".github/", ".githooks/", "modules.json", "LICENSE", "NOTICE"],
+      "publicEntry": [".github/workflows/ci.yml", "modules.json"],
+      "allowedDependencies": ["MOD-009"],
+      "forbidden": ["以 PR 事件作为触发或验收入口", "CI 回写分支", "把密钥输出到日志"],
+      "requiredTests": [],
+      "selfTest": "pwsh scripts/verify.ps1 workflow",
+      "docs": [
+        "00-项目文档/06-测试与质量/05-持续集成与交付门禁.md",
+        "00-项目文档/02-架构设计/05-架构决策/0006-CI与无PR交付门禁.md",
+        "00-项目文档/08-变更与治理/03-技术债记录.md"
+      ],
+      "owner": "Roulandu",
+      "changeRefs": ["CHG-20261228-001"]
+    }
+  ]
+}
