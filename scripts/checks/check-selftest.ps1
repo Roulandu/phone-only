@@ -299,6 +299,17 @@ try {
     $c = Copy-Fixture $base 'wf-retention'
     Set-FxText $c '.github/workflows/ci.yml' ((Get-FxText $base '.github/workflows/ci.yml') -replace '(?m)^\s*retention-days: [^\r\n]*\r?\n', '') | Out-Null
     Assert-Rule 'workflow/缺少证据保留期' (Invoke-FixtureCheck 'workflow' $c) 'WF-006'
+
+    # job 键名非法：中文 job id 会让整条工作流解析失败且不产生任何任务，是最危险的一类错误
+    $c = Copy-Fixture $base 'wf-jobid'
+    Set-FxText $c '.github/workflows/ci.yml' ((Get-FxText $base '.github/workflows/ci.yml').Replace('  verify:', '  规范门禁:')) | Out-Null
+    Assert-Rule 'workflow/job 键名非法' (Invoke-FixtureCheck 'workflow' $c) 'WF-009'
+
+    # needs 引用不存在的 job
+    $c = Copy-Fixture $base 'wf-needs'
+    $extra = "`n  summary:`n    needs: [missing-job]`n    runs-on: ubuntu-latest`n    steps:`n      - run: echo ok`n"
+    Set-FxText $c '.github/workflows/ci.yml' ((Get-FxText $base '.github/workflows/ci.yml') + $extra) | Out-Null
+    Assert-Rule 'workflow/needs 引用不存在' (Invoke-FixtureCheck 'workflow' $c) 'WF-010'
 }
 catch {
     Add-Finding $result 'SELF-ENV' $fxRoot "夹具执行异常：$($_.Exception.Message)"

@@ -92,6 +92,37 @@ foreach ($file in $workflowFiles) {
     if ($text -notmatch '(?m)^\s{2}(push|workflow_dispatch|schedule)\s*:') {
         Add-Finding $result 'WF-008' $rel '未声明任何可用触发方式（push / workflow_dispatch / schedule）'
     }
+
+    # WF-009 job 键名必须是 Actions 允许的标识符：中文只能用于 name 显示名，不能用作 job id
+    $jobIds = [System.Collections.Generic.List[string]]::new()
+    $inJobs = $false
+    foreach ($line in $lines) {
+        if ($line -match '^jobs\s*:') { $inJobs = $true; continue }
+        if ($inJobs -and $line -match '^[^\s#]') { $inJobs = $false; continue }
+        if (-not $inJobs) { continue }
+        $m = [regex]::Match($line, '^  ([^:\s]+)\s*:\s*$')
+        if ($m.Success) { $jobIds.Add($m.Groups[1].Value) }
+    }
+    if ($jobIds.Count -eq 0) {
+        Add-Finding $result 'WF-009' $rel 'jobs 下未发现任何任务定义'
+    }
+    foreach ($id in $jobIds) {
+        if ($id -notmatch '^[A-Za-z_][A-Za-z0-9_-]*$') {
+            Add-Finding $result 'WF-009' $rel "job 键名「$id」不是合法标识符；job id 只能用字母、数字、下划线与连字符，中文请写在 name 字段"
+        }
+    }
+
+    # WF-010 needs 引用的 job id 必须存在
+    foreach ($m in [regex]::Matches($text, '(?m)^\s*needs:\s*(?:\[([^\]]*)\]|([A-Za-z_][A-Za-z0-9_-]*))')) {
+        $list = @()
+        if ($m.Groups[1].Success) { $list = @($m.Groups[1].Value -split ',' | ForEach-Object { $_.Trim().Trim('"', "'") }) }
+        else { $list = @($m.Groups[2].Value) }
+        foreach ($n in $list) {
+            if ($n -and $jobIds -notcontains $n) {
+                Add-Finding $result 'WF-010' $rel "needs 引用了不存在的 job「$n」"
+            }
+        }
+    }
 }
 
 if (-not $Quiet) { Write-FindingLines $result $RepoRoot }
