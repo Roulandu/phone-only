@@ -1,0 +1,81 @@
+# phone-only
+
+完全端侧的 Android 大模型 Agent：模型推理、屏幕感知、任务记忆全部留在手机设备内，**没有任何任务数据上云**。
+
+English: a fully on-device Android GUI agent. No cloud inference, no telemetry, no update check by default.
+
+[![持续集成](https://github.com/Roulandu/phone-only/actions/workflows/ci.yml/badge.svg)](https://github.com/Roulandu/phone-only/actions/workflows/ci.yml)
+[![许可证 Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
+## 当前状态
+
+**M0 立项阶段：只有规范、架构决策与工程门禁，没有可运行代码。**
+
+- 已交付：编号中文文档体系、6 份架构决策（ADR）、机器可读模块清单 [modules.json](modules.json)、统一验证入口 [scripts/verify.ps1](scripts/verify.ps1)、不依赖 PR 的 CI 门禁。
+- 未交付：Android 工程、端侧推理、GUI 自动化闭环。诚实登记在 [技术债记录](00-项目文档/08-变更与治理/03-技术债记录.md)（TD-001 至 TD-005）。
+- 现在能用它做什么：读设计、审门禁、按里程碑开工。**不能安装运行。**
+
+## 为什么做这个
+
+Agent 类应用能碰到的是你的**整个手机**：聊天记录、相册、银行 App 界面。云端方案对这个永远给不出硬承诺 —— 这是端侧唯一可信的差异化。
+
+时机成立的原因：推理引擎（llama.cpp，MIT）、NPU 路线（MNN，Apache-2.0）、端侧 agent 形态（参考 Mika，Apache-2.0）三块拼图都已成熟且许可开放，但「完全离线的手机 agent」目前没有拿得出手的成品。
+
+三条硬约束我们不回避：
+
+1. **短板是模型能力，不是速度**：端侧 2–4B VLM 的 GUI 定位与多步规划成功率有限，靠收窄动作空间 + 语法约束解码 + 步后校验弥补。
+2. **预算按 KV cache 算，不是按权重算**：3B Q4 权重约 2GB，但 15 步任务的上下文能轻松涨到 16–32k，先把 8GB 内存手机逼爆。
+3. **功耗决定形态**：每步 5–15 秒、连续满载触发温控降频 → 不做实时交互，采用「背景屏慢工出细活 + 完成通知」。
+
+详见 [项目概述](00-项目文档/01-项目与需求/01-项目概述.md) 与 [总体架构](00-项目文档/02-架构设计/01-总体架构.md)。
+
+## 隐私主张的边界
+
+我们不说「绝对不联网」，因为那种说法不可审计。立场是：**全部出站行为可枚举、可关闭、可核验**，默认策略为 deny。
+
+- 默认无任何出站连接，更新检查默认关闭（同类项目多默认开启，本项目明确反转）。
+- 模型权重由用户侧载（`adb push`）；可选的应用内下载属于用户主动发起的一次性入站获取。
+- 需要网络的能力（浏览网页、云端语音识别）在离线模式**显式禁用并标注原因**，不静默失败。
+- 无障碍拿到的屏幕内容是最高敏感数据：默认不落盘、落盘即密文、导出需显式授权。
+- 已登记的攻击面：端侧权重可被反向提取（LLMXray 类攻击）。这一层无法根治，见[零出网与隐私自证设计](00-项目文档/02-架构设计/04-零出网与隐私自证设计.md)第 4 节。
+
+## 路线图
+
+| 里程碑 | 目标 | 可观察完成条件 |
+|---|---|---|
+| M0（当前） | 立项与地基 | 公开仓库、文档树、ADR、模块清单、统一验证入口、CI 首跑通过 |
+| M1 | 端侧推理跑通 | 可编译 APK；加载 GGUF 流式出 token；零出网自证检查生效 |
+| M2 | GUI agent 闭环 | 无障碍感知 → 六原语动作 → 步后校验 → 重规划，跑通 5 步内任务；产出真机延迟与内存峰值实测 |
+| M3 | NPU 与预算优化 | MNN + QNN 按同一契约接入；KV 量化与分层缓存；功耗档位 |
+
+## 仓库结构
+
+```text
+00-项目文档/          编号中文文档体系（需求、架构、规范、测试、发布、变更治理）
+modules.json          机器可读模块清单，CI 门禁 GATE-MOD-001 的事实源
+scripts/verify.ps1    统一验证入口，本地 hooks 与 CI 复用同一实现
+.githooks/            提交前预检与提交信息校验
+.github/workflows/    不依赖 PR 的 CI 门禁
+LICENSE / NOTICE      Apache-2.0 与上游来源声明
+```
+
+## 开发入口
+
+要求 PowerShell 7（Windows 可用 `winget install --id Microsoft.PowerShell --scope user`；GitHub Actions `ubuntu-latest` 预装）。
+
+```powershell
+pwsh scripts/verify.ps1 all        # 全部规范门禁
+pwsh scripts/verify.ps1 selftest   # 证明门禁真的有判别力
+pwsh scripts/verify.ps1 precheck   # 提交前按暂存差异算出适用检查
+pwsh .githooks/install.ps1         # 安装 Git hooks
+```
+
+规则、禁止事项与必跑命令见 [AGENTS.md](AGENTS.md)；开工前请先读 [文档导航](00-项目文档/00-文档导航.md)。
+
+## 目标设备
+
+主力档位 12GB+ 内存的 Android 旗舰（Android 15+ 优先）；8GB 中端机只能跑 1–2B 模型的短任务。最低 API 28，具体档位与限制见[平台能力与支持范围](00-项目文档/01-项目与需求/04-平台能力与支持范围.md)。
+
+## 许可证
+
+Apache-2.0，见 [LICENSE](LICENSE)。上游与参考项目的来源声明见 [NOTICE](NOTICE)。本仓库不含任何模型权重，模型资产受各自上游许可约束。
