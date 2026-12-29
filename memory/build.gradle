@@ -3,7 +3,10 @@ android {
     namespace 'com.phoneonly.memory'
     compileSdk 36
     buildToolsVersion '35.0.0'
-    defaultConfig { minSdk 28 }
+    defaultConfig {
+        minSdk 28
+        testInstrumentationRunner 'com.phoneonly.memory.VaultProbe'
+    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17

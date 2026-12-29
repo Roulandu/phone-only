@@ -30,6 +30,8 @@ adb -s SERIAL shell am start com.phoneonly/.MainActivity
 
 ### 系统计算器
 
+当前推荐 1.5B。MLA-W09 上固定五道单数字乘法，1.5B 在五步内正确提交 5/5，0.5B 因界面变化不符合预期中止 5/5。成绩仅覆盖下列场景。
+
 1. 开启系统通知，在「无障碍 → 已下载的服务」手动启用 Phone Only · 计算器。授权仅用于计算任务，关闭服务将停止执行。系统若限制侧载服务，保持停用直至用户自行确认。
 2. 选择已侧载的 1.5B 或 0.5B，输入两个 1 至 9 的数字相乘，例如 7×8。确认可以清除当前算式后启动。前台服务只对指定计算器按键发出点击，用户可在通知栏停止。任务中切换应用或修改屏幕可能使任务中止。
 3. 程序读取当步节点，不请求截图。目标为四次按键加一次提交。预览、超步和提前提交均不能通过。仅加密保存最近一次任务的模型、步数及状态，可清除或确认后导出密文。密钥只在当前安装内有效。
@@ -39,7 +41,10 @@ adb -s SERIAL shell am start com.phoneonly/.MainActivity
 ```powershell
 python -B scripts/calculator.py --serial SERIAL
 python -B scripts/calculator.py --serial SERIAL --formal
+python -B scripts/calculator_report.py (git rev-parse HEAD)
 ```
+
+复核旧候选时传入对应完整提交号和 `--apk` 指定当时的 APK。正式组必须完整且唯一。单独执行 `python -B scripts/thermal.py --serial SERIAL` 可采集连续温控样本，使用 7×8，每次独立限制五步，最多 20 次，轮间不冷却。测试期间计算器保持前台，飞行模式开启且 Wi-Fi 关闭。系统热状态达到 2 或电池达到 40 °C 会停止追加任务并返回失败。仅完整组可用同一复核命令加 `--thermal` 统计。
 
 ## 为什么做这个
 
