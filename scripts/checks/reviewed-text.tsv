@@ -12,9 +12,9 @@ APK!classes.dex	http://www.w3.org/2000/svg	1	XML 命名空间或模式声明
 APK!classes.dex	https://goo.gle/compose-feedback	1	AndroidX 或 Kotlin 的诊断与迁移说明
 APK!classes.dex	https://issuetracker.google.com/issues/297974033	1	AndroidX 或 Kotlin 的诊断与迁移说明
 APK!classes.dex	https://issuetracker.google.com/issues/300280216	1	AndroidX 或 Kotlin 的诊断与迁移说明
-APK!classes8.dex	Dispatchers.IO	2	类名、包名或调度器标识
-APK!classes8.dex	https://youtrack.jetbrains.com/issue/KT-55980	1	AndroidX 或 Kotlin 的诊断与迁移说明
-APK!classes8.dex	https://youtrack.jetbrains.com/issue/KT-67202	1	AndroidX 或 Kotlin 的诊断与迁移说明
+APK!classes8-or-9.dex@5fec370112cdc8354b321d64a5d555db0e08d6b6f61dd10f918ed18a8a7496c8	Dispatchers.IO	2	类名、包名或调度器标识
+APK!classes8-or-9.dex@5fec370112cdc8354b321d64a5d555db0e08d6b6f61dd10f918ed18a8a7496c8	https://youtrack.jetbrains.com/issue/KT-55980	1	AndroidX 或 Kotlin 的诊断与迁移说明
+APK!classes8-or-9.dex@5fec370112cdc8354b321d64a5d555db0e08d6b6f61dd10f918ed18a8a7496c8	https://youtrack.jetbrains.com/issue/KT-67202	1	AndroidX 或 Kotlin 的诊断与迁移说明
 APK!kotlin/kotlin.kotlin_builtins	https://youtrack.jetbrains.com/issue/KT-46465	1	AndroidX 或 Kotlin 的诊断与迁移说明
 APK!lib/arm64-v8a/libandroidx.graphics.path.so	https://android.googlesource.com/toolchain/llvm-project	1	NDK 编译器版本来源
 APK!lib/arm64-v8a/libphone.so!.comment@97961e6ee84f5c8fa633c4157aefd09c930055a0051c6edca590ffaec592abb9	https://android.googlesource.com/toolchain/llvm-project	2	NDK 27.0.12077973 编译器来源 Windows
@@ -245,8 +245,8 @@ org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2!kotlinx/coroutines/sche
 APK!classes.dex	A::	1	DEX 泛型签名中的类型参数上界前缀
 APK!classes.dex	C::	1	DEX 泛型签名中的类型参数上界前缀
 APK!classes.dex	E::	1	DEX 泛型签名中的类型参数上界前缀
-APK!classes8.dex	A::	1	DEX 泛型签名中的类型参数上界前缀
-APK!classes8.dex	C::	1	DEX 泛型签名中的类型参数上界前缀
-APK!classes8.dex	E::	1	DEX 泛型签名中的类型参数上界前缀
+APK!classes8-or-9.dex@5fec370112cdc8354b321d64a5d555db0e08d6b6f61dd10f918ed18a8a7496c8	A::	1	DEX 泛型签名中的类型参数上界前缀
+APK!classes8-or-9.dex@5fec370112cdc8354b321d64a5d555db0e08d6b6f61dd10f918ed18a8a7496c8	C::	1	DEX 泛型签名中的类型参数上界前缀
+APK!classes8-or-9.dex@5fec370112cdc8354b321d64a5d555db0e08d6b6f61dd10f918ed18a8a7496c8	E::	1	DEX 泛型签名中的类型参数上界前缀
 androidx.compose.ui:ui-android:1.7.0!inspector.jar!classes.dex	C::	1	DEX 泛型签名中的类型参数上界前缀
 androidx.compose.ui:ui-android:1.7.0!inspector.jar!classes.dex	D::	1	DEX 泛型签名中的类型参数上界前缀

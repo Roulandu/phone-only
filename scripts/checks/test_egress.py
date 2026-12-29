@@ -17,6 +17,25 @@ class GuardTests(unittest.TestCase):
             self.assertTrue(g.review(Counter([altered]),{key:1}))
         self.assertTrue(g.review(Counter([key,key]),{key:1}))
 
+    def test_reviewed_dex(self):
+        url = "https://youtrack.jetbrains.com/issue/KT-55980"
+        body = url.encode()
+        expected = "APK!classes8-or-9.dex@" + g.hashlib.sha256(body).hexdigest()
+        def scan(*entries):
+            apk = io.BytesIO()
+            with ZipFile(apk, "w") as z:
+                for name, data in entries:
+                    z.writestr(name, data)
+            return g.review(Counter(g.archive(apk, "APK")), {(expected, url):1})
+        for name in ("classes8.dex","classes9.dex"):
+            self.assertFalse(scan((name,body)))
+            self.assertTrue(scan((name,body+b" ")))
+            self.assertTrue(scan((name,body+b" https://evil.invalid")))
+        self.assertTrue(scan(("classes10.dex",body)))
+        with self.assertRaises(ValueError):
+            scan((expected[4:],body))
+        self.assertTrue(scan(("classes8.dex",body), ("classes9.dex",body)))
+
     def test_native_comment(self):
         url = "https://android.googlesource.com/toolchain/llvm-project"
         linux = (b"\0Android (12027248, +pgo, +bolt, +lto, +mlgo, based on r522817) clang version "

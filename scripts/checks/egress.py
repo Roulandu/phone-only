@@ -118,6 +118,12 @@ def archive(source, origin, depth=0):
             if name == "resources.arsc":
                 data = b"\n".join(resource_text(data))
             location = origin + "!" + name
+            # D8 moves this dependency between incremental and clean builds.
+            # Aggregate both slots so duplicate copies still exceed the reviewed counts.
+            if location in ("APK!classes8.dex", "APK!classes9.dex"):
+                location = "APK!classes8-or-9.dex@" + hashlib.sha256(data).hexdigest()
+            elif location.startswith("APK!classes8-or-9.dex@"):
+                raise ValueError("reserved DEX review key")
             if location == "APK!lib/arm64-v8a/libphone.so":
                 start, end = native_comment(data)
                 section = data[start:end]
