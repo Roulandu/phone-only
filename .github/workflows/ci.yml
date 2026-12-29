@@ -21,6 +21,8 @@ jobs:
   norm-gates:
     name: 规范门禁（文档 / 记录 / 模块清单 / CI 配置）
     runs-on: ubuntu-latest
+    outputs:
+      attempt: ${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -58,7 +60,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: 报告-规范门禁
+          name: 报告-规范门禁-${{ github.run_attempt }}
           path: reports/
           if-no-files-found: error
           retention-days: 90
@@ -67,7 +69,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: android-m1
+          name: android-m1-${{ github.run_attempt }}
           path: |
             app/build/outputs/apk/debug/*.apk
             */build/test-results/test/TEST-*.xml
@@ -78,6 +80,8 @@ jobs:
   gate-selftest:
     name: 门禁判别力自检（正反用例）
     runs-on: ubuntu-latest
+    outputs:
+      attempt: ${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
 
@@ -89,7 +93,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: 报告-门禁自检
+          name: 报告-门禁自检-${{ github.run_attempt }}
           path: reports/
           if-no-files-found: error
           retention-days: 90
@@ -97,6 +101,8 @@ jobs:
   commit-msg-gate:
     name: 中文提交规范校验
     runs-on: ubuntu-latest
+    outputs:
+      attempt: ${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -128,7 +134,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: 报告-提交信息
+          name: 报告-提交信息-${{ github.run_attempt }}
           path: reports/
           if-no-files-found: error
           retention-days: 90
@@ -139,23 +145,43 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: 下载全部报告
+      - name: 下载规范门禁报告
+        if: always()
         uses: actions/download-artifact@v4
         with:
-          path: archived
+          name: 报告-规范门禁-${{ needs.norm-gates.outputs.attempt }}
+          path: archived/norm-gates
+
+      - name: 下载门禁自检报告
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          name: 报告-门禁自检-${{ needs.gate-selftest.outputs.attempt }}
+          path: archived/gate-selftest
+
+      - name: 下载提交信息报告
+        if: always()
+        uses: actions/download-artifact@v4
+        with:
+          name: 报告-提交信息-${{ needs.commit-msg-gate.outputs.attempt }}
+          path: archived/commit-msg-gate
 
       - name: 核对证据完整与版本匹配
+        if: always()
         shell: pwsh
         run: |
           $candidate = '${{ github.sha }}'
-          $required = @('verify-all.json', 'verify-selftest.json', 'verify-commit-msg.json')
-          $found = @{}
-          Get-ChildItem -LiteralPath 'archived' -Recurse -File -Filter 'verify-*.json' | ForEach-Object {
-            $found[$_.Name] = $_.FullName
+          $required = @{
+            'verify-all.json' = 'norm-gates'
+            'verify-selftest.json' = 'gate-selftest'
+            'verify-commit-msg.json' = 'commit-msg-gate'
           }
+          $found = @{}
           $problems = [System.Collections.Generic.List[string]]::new()
-          foreach ($name in $required) {
-            if (-not $found.ContainsKey($name)) { $problems.Add("缺少报告 $name（漏跑或报告未归档）"); continue }
+          foreach ($name in $required.Keys) {
+            $path = "archived/$($required[$name])/$name"
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { $problems.Add("缺少报告 $name（漏跑或报告未归档）"); continue }
+            $found[$name] = $path
             $report = Get-Content -LiteralPath $found[$name] -Raw | ConvertFrom-Json
             if ($report.repositorySha -ne $candidate) {
               $problems.Add("$name 绑定 $($report.repositorySha)，与候选 $candidate 不一致（旧证据不可复用）")
@@ -183,6 +209,7 @@ jobs:
             branch         = '${{ github.ref_name }}'
             trigger        = '${{ github.event_name }}'
             rawJobResults  = $raw
+            sourceAttempts = '${{ needs.norm-gates.outputs.attempt }}|${{ needs.gate-selftest.outputs.attempt }}|${{ needs.commit-msg-gate.outputs.attempt }}'
             reportsFound   = @($found.Keys | Sort-Object)
             problems       = @($problems)
             deliveryVerdict = if ($problems.Count -eq 0) { '通过' } else { '未通过' }
@@ -201,7 +228,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: 交付汇总
+          name: 交付汇总-${{ github.run_attempt }}
           path: delivery-summary.json
           if-no-files-found: error
           retention-days: 90

@@ -326,6 +326,16 @@ try {
     Set-FxText $c '.github/workflows/ci.yml' ((Get-FxText $base '.github/workflows/ci.yml').Replace('  verify:', '  规范门禁:')) | Out-Null
     Assert-Rule 'workflow/job 键名非法' (Invoke-FixtureCheck 'workflow' $c) 'WF-009'
 
+    $c = Copy-Fixture $base 'wf-evidence'
+    $ciPath = '.github/workflows/ci.yml'
+    $ci = Get-FxText $RepoRoot $ciPath
+    Set-FxText $c $ciPath $ci | Out-Null
+    Assert-Rule 'workflow/按上游任务轮次取证' (Invoke-FixtureCheck 'workflow' $c) -ExpectPass
+    Set-FxText $c $ciPath ($ci.Replace('needs.norm-gates.outputs.attempt','github.run_attempt')) | Out-Null
+    Assert-Rule 'workflow/不可用汇总轮次代替上游轮次' (Invoke-FixtureCheck 'workflow' $c) 'WF-011'
+    Set-FxText $c $ciPath ($ci.Replace('报告-门禁自检-${{ github.run_attempt }}','报告-门禁自检')) | Out-Null
+    Assert-Rule 'workflow/重跑不得复用同名归档' (Invoke-FixtureCheck 'workflow' $c) 'WF-011'
+
     # needs 引用不存在的 job
     $c = Copy-Fixture $base 'wf-needs'
     $extra = "`n  summary:`n    needs: [missing-job]`n    runs-on: ubuntu-latest`n    steps:`n      - run: echo ok`n"

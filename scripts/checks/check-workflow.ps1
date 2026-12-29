@@ -112,6 +112,19 @@ foreach ($file in $workflowFiles) {
         }
     }
 
+    # WF-011 重跑旧任务时，上游成功任务可能来自不同轮次。
+    if ($jobIds -contains 'delivery-summary') {
+        $sources = @{'norm-gates'='规范门禁'; 'gate-selftest'='门禁自检'; 'commit-msg-gate'='提交信息'}
+        foreach ($id in $sources.Keys) {
+            $prefix = 'name: 报告-' + $sources[$id] + '-'
+            $upload = $prefix + '${{ github.run_attempt }}'
+            $download = $prefix + '${{ needs.' + $id + '.outputs.attempt }}'
+            if (-not $text.Contains($upload) -or -not $text.Contains($download)) {
+                Add-Finding $result 'WF-011' $rel "报告必须按任务轮次上传和下载：$id"
+            }
+        }
+    }
+
     # WF-010 needs 引用的 job id 必须存在
     foreach ($m in [regex]::Matches($text, '(?m)^\s*needs:\s*(?:\[([^\]]*)\]|([A-Za-z_][A-Za-z0-9_-]*))')) {
         $list = @()
