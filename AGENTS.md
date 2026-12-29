@@ -5,7 +5,7 @@
 
 ## 1. 项目是什么
 
-完全端侧的 Android 大模型 GUI Agent：推理、屏幕数据、记忆全部留在设备内，零上云。当前处于 **M0 立项阶段**，仓库内只有规范、架构决策、模块清单与门禁脚本，**没有可运行代码**。开工顺序见 `00-项目文档/01-项目与需求/01-项目概述.md` 的里程碑表。
+完全端侧的 Android 大模型 GUI Agent：推理、屏幕数据、记忆全部留在设备内，零上云。当前处于 **M1 开发阶段**，验收以对应验证记录为准。开工顺序见 `00-项目文档/01-项目与需求/01-项目概述.md` 的里程碑表。
 
 ## 2. 动手前必读
 
@@ -30,7 +30,7 @@ pwsh .githooks/install.ps1         # 安装共享 hooks（未安装也必须自�
 
 退出码：`0` 通过、`1` 规则违规、`2` 环境或用法错误。**用法错误不是通过。**
 
-对应关系：`all` = `docs` + `records` + `manifest` + `workflow` + `commit-msg`。本地与 CI 复用同一实现，不得在 CI 里另写一套规则。
+对应关系：`all` = `docs` + `records` + `manifest` + `workflow` + `commit-msg` + `build` + `egress`。本地与 CI 复用同一实现，不得在 CI 里另写一套规则。
 
 ## 4. 硬约束（违反即否决变更）
 
@@ -62,21 +62,21 @@ pwsh .githooks/install.ps1         # 安装共享 hooks（未安装也必须自�
 
 | 里程碑 | 允许改动 | 明确不做 |
 |---|---|---|
-| M0（当前） | 文档、`modules.json`、`scripts/`、`.githooks/`、`.github/` | 建 Android 工程目录、写 Kotlin、引入 Gradle |
-| M1 | Gradle 工程、`engine-contract`、`engine-llamacpp`、`egress-guard`、可编译 APK | 无障碍自动化、NPU |
+| M0（已结束） | 文档、`modules.json`、`scripts/`、`.githooks/`、`.github/` | 建 Android 工程目录、写 Kotlin、引入 Gradle |
+| M1（当前） | Gradle 工程、`engine-contract`、`engine-llamacpp`、`egress-guard`、可编译 APK | 无障碍自动化、NPU |
 | M2 | `agent-gui`、`memory-vault`、`app-shell` 完整闭环与真机实测 | 上架分发、端侧训练 |
 | M3 | `engine-mnn` + QNN/NPU、KV 量化与分层、功耗档位 | 未通过实测就切换默认后端 |
 
 跨里程碑提前落码会被门禁拦下。确需提前，先补 ADR 与变更记录，说明理由与回滚方式。
 
-## 8. 未生效的门禁（当前真实状态）
+## 8. 门禁状态
 
 | 门禁 | 状态 | 生效条件 |
 |---|---|---|
 | GATE-DOC-001 / GATE-REC-001 / GATE-CMT-001 / GATE-MOD-001 / GATE-GATE-001 | 已生效 | — |
-| GATE-NET-001 零出网台账扫描 | 待落地（M1） | 依赖与制品扫描脚本存在 |
-| GATE-BLD-001 Android 构建与单测 | 待落地（M1） | Gradle 工程存在 |
-| GATE-DEV-001 真机验证 | 人工验收，待真机 | 设备 `A5ELUN6423H00039` 当前 `adb` offline |
+| GATE-NET-001 零出网台账扫描 | 已接入 all | 依赖与制品、权限、台账检查 |
+| GATE-BLD-001 Android 构建与单测 | 已接入 all | Gradle 构建和 JVM 测试 |
+| GATE-DEV-001 真机验证 | 人工验收 | MLA-W09 已授权，分项结论见验证记录 |
 
 `main` 分支保护本轮**未开启**（未经授权不改远端设置），因此主分支层面目前是流程约束而非不可绕过门禁，详见 `00-项目文档/02-架构设计/05-架构决策/0006-CI与无PR交付门禁.md`。
 

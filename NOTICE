@@ -1,9 +1,8 @@
 phone-only
 Copyright 2026 Roulandu
 
-本仓库的实现与文档在设计与调研中参考了下列开源项目。截至本 NOTICE 最近一次更新，
-本仓库未复制、修改或链接这些项目的任何源码，因此下列许可条款不构成派生作品义务；
-在此声明仅用于说明来源、便于审计与未来可能的上游融合。
+M1 在进程内静态链接 llama.cpp 与 ggml。应用 assets/llama-LICENSE.txt 附上 MIT 许可。
+其他参考项目不随本版构建。模型由用户独立取得并侧载。
 
 参考项目
 --------------------------------------------------------------------
@@ -14,12 +13,12 @@ Copyright 2026 Roulandu
    用途:     无障碍驱动的「背景屏」agent 交互形态参考；本仓库仅借鉴公开的产品与
              架构思路，未使用其代码。
 
-2. llama.cpp / ggml — 计划采用的推理引擎
+2. llama.cpp / ggml — 进程内推理引擎
    Copyright of its authors
    项目地址: https://github.com/ggml-org/llama.cpp
    许可证:   MIT License (SPDX: MIT)
-   用途:     M1 里程碑计划通过其官方 Android 绑定 examples/llama.android 接入
-             GGUF 模型的端侧推理。接入时本仓库将随产物分发其许可证副本。
+   用途:     固定上游 4ce0974e706b419540b3b3e94d08210963761654。
+             通过 Android NDK 和本仓库的 JNI 适配层接入。
 
 3. MNN — 预留的 NPU(QNN/Hexagon) 加速引擎实现位
    Copyright Alibaba Group

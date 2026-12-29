@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+android {
+    namespace 'com.phoneonly'
+    compileSdk 36
+    buildToolsVersion '35.0.0'
+    ndkVersion '27.0.12077973'
+    defaultConfig {
+        applicationId 'com.phoneonly'
+        minSdk 28
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0-dev'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    buildFeatures { compose true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+dependencies {
+    implementation project(':core-agent')
+    implementation project(':engine-contract')
+    implementation project(':engine-llamacpp')
+    implementation project(':egress-guard')
+    implementation 'androidx.activity:activity-compose:1.10.1'
+    implementation 'androidx.compose.material3:material3:1.3.2'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+}
+tasks.register('runtimeInventory') {
+    doLast {
+        def deps = configurations.debugRuntimeClasspath.incoming.artifactView { componentFilter { it instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier } }.artifacts.artifacts
+        def output = file("$buildDir/reports/runtime.tsv")
+        output.parentFile.mkdirs()
+        output.text = deps.collect { "${it.id.componentIdentifier.displayName}\t${it.file}" }.unique().sort().join('\n')+'\n'
+    }
+}

@@ -5,7 +5,7 @@
 #   pwsh scripts/verify.ps1 <命令> [-RepoRoot <路径>] [参数]
 #
 # 命令：
-#   all          docs + records + manifest + workflow + commit-msg（首个提交后自动纳入提交信息检查）
+#   all          docs + records + manifest + workflow + commit-msg + build + egress
 #   docs         编号文档树、链接、导航、编码、占位词            （GATE-DOC-001）
 #   records      变更与验证记录编号、结构、引用有效性            （GATE-REC-001）
 #   manifest     模块清单一致性与源码归属                        （GATE-MOD-001）
@@ -95,6 +95,9 @@ try {
             $results.Add((Invoke-CheckScript 'check-manifest'))
             $results.Add((Invoke-CheckScript 'check-workflow'))
             $results.Add((Invoke-CheckScript 'check-commit-msg'))
+            foreach ($check in (Invoke-CheckScript 'check-android')) { $results.Add($check) }
+            [void]$executed.Add('gradlew test :app:assembleDebug :app:runtimeInventory')
+            [void]$executed.Add('python -B scripts/checks/egress.py')
         }
         'precheck' { $results.Add((Invoke-CheckScript 'check-precheck')) }
         'selftest' { $results.Add((Invoke-CheckScript 'check-selftest')) }

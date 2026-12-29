@@ -15,7 +15,7 @@ if (-not (Test-GitAvailable $RepoRoot)) {
     return $result
 }
 
-$staged = Invoke-GitText -RepoRoot $RepoRoot -Arguments @('diff', '--cached', '--name-only')
+$staged = Invoke-GitText -RepoRoot $RepoRoot -Arguments @('-c','core.quotepath=false','diff', '--cached', '--name-only')
 if ($null -eq $staged) {
     Add-Finding $result 'PRE-000' $RepoRoot 'git diff --cached 执行失败'
     if (-not $Quiet) { Write-FindingLines $result $RepoRoot }
@@ -55,6 +55,11 @@ if ($needRecords) { $applied.Add('GATE-REC-001'); $pending.Add('pwsh scripts/ver
 if ($needManifest) { $applied.Add('GATE-MOD-001'); $pending.Add('pwsh scripts/verify.ps1 manifest') }
 if ($needWorkflow) { $applied.Add('GATE-GATE-001'); $pending.Add('pwsh scripts/verify.ps1 workflow') }
 $applied.Add('GATE-CMT-001')
+$applied.Add('GATE-BLD-001')
+$applied.Add('GATE-NET-001')
+$applied.Add('GATE-GATE-001')
+$pending.Add('pwsh scripts/verify.ps1 all')
+$pending.Add('pwsh scripts/verify.ps1 selftest')
 
 # 提交信息无法在暂存阶段核验，改为核验变更记录是否已存在
 $chgRef = $null
@@ -70,6 +75,13 @@ if (-not $Quiet) {
     Write-Host "  暂存文件 $($paths.Count) 个"
     Write-Host "  命中门禁：$(($applied | Select-Object -Unique) -join '、')"
     foreach ($cmd in $pending) { Write-Host "  待跑：$cmd" }
+}
+
+foreach ($check in @('check-android','check-selftest')) {
+    foreach ($sub in (& (Join-Path $PSScriptRoot "$check.ps1") -RepoRoot $RepoRoot -Quiet)) {
+        $result.Checked += $sub.Checked
+        foreach ($f in $sub.Findings) { Add-Finding $result "PRE-$($f.Rule)" $f.Path $f.Message }
+    }
 }
 
 # 实际执行命中的检查，把结果并入本对象（复用同一实现，不另写规则）

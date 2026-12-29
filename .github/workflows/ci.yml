@@ -26,6 +26,13 @@ jobs:
         with:
           fetch-depth: 0
 
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: 安装指定构建组件
+        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0' 'ndk;27.0.12077973' 'cmake;3.22.1'
       - name: 校验统一验证入口存在
         shell: pwsh
         run: |
@@ -51,6 +58,17 @@ jobs:
         with:
           name: 报告-规范门禁
           path: reports/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: 归档构建与测试
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-m1
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            */build/test-results/test/TEST-*.xml
           if-no-files-found: error
           retention-days: 90
 
@@ -139,13 +157,21 @@ jobs:
             if ($report.repositorySha -ne $candidate) {
               $problems.Add("$name 绑定 $($report.repositorySha)，与候选 $candidate 不一致（旧证据不可复用）")
             }
+            if ($name -eq 'verify-all.json') {
+              foreach ($gate in 'build','egress') {
+                $entry = @($report.checks | Where-Object { $_.name -eq $gate })
+                if ($entry.Count -ne 1 -or $entry[0].checked -le 0 -or !$entry[0].passed) {
+                  $problems.Add("缺失或未通过 $gate")
+                }
+              }
+            }
             if ($report.exitCode -ne 0) {
               $problems.Add("$name 退出码 $($report.exitCode)，发现 $($report.totals.findings) 项违规")
             }
           }
           $raw = '${{ needs.norm-gates.result }}|${{ needs.gate-selftest.result }}|${{ needs.commit-msg-gate.result }}'
           foreach ($token in $raw.Split('|')) {
-            if ($token -notin @('success', 'skipped')) { $problems.Add("自动任务原始结果未通过：$token（保持原状态，不用重试掩盖）") }
+            if ($token -ne 'success') { $problems.Add("自动任务原始结果未通过：$token（保持原状态，不用重试掩盖）") }
           }
           $summary = [ordered]@{
             candidateSha   = $candidate
@@ -157,7 +183,7 @@ jobs:
             reportsFound   = @($found.Keys | Sort-Object)
             problems       = @($problems)
             deliveryVerdict = if ($problems.Count -eq 0) { '通过' } else { '未通过' }
-            scopeNote      = 'GATE-NET-001 与 GATE-BLD-001 待落地（M1），GATE-DEV-001 待真机，因此本汇总只判定自动门禁，不宣称全部验收完成'
+            scopeNote      = '包含构建单测与出网扫描，独立设备验收见验证记录'
           }
           $json = $summary | ConvertTo-Json -Depth 6
           $json | Out-File -FilePath 'delivery-summary.json' -Encoding utf8NoBOM
@@ -169,6 +195,7 @@ jobs:
           Write-Host "交付汇总通过：候选 $candidate 的自动门禁全部有有效报告且退出码为 0。"
 
       - name: 归档交付汇总
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: 交付汇总

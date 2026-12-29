@@ -1,6 +1,6 @@
 # phone-only
 
-完全端侧的 Android 大模型 Agent：模型推理、屏幕感知、任务记忆全部留在手机设备内，**没有任何任务数据上云**。
+面向 Android 的端侧大模型 Agent。当前可做离线文本推理，默认无出站，连接策略可枚举、可关闭、可核验。
 
 English: a fully on-device Android GUI agent. No cloud inference, no telemetry, no update check by default.
 
@@ -9,11 +9,24 @@ English: a fully on-device Android GUI agent. No cloud inference, no telemetry, 
 
 ## 当前状态
 
-**M0 立项阶段：只有规范、架构决策与工程门禁，没有可运行代码。**
+**M1 真机离线文本推理**。调试版支持在 arm64 Android 设备上侧载两款已登记的 GGUF，逐段生成和停止。GUI 自动化、任务记忆和 NPU 仍在后续阶段。[本轮验证范围](00-项目文档/08-变更与治理/02-验证记录/2026-12-29-001-真机离线推理.md)。
 
-- 已交付：编号中文文档体系、6 份架构决策（ADR）、机器可读模块清单 [modules.json](modules.json)、统一验证入口 [scripts/verify.ps1](scripts/verify.ps1)、不依赖 PR 的 CI 门禁。
-- 未交付：Android 工程、端侧推理、GUI 自动化闭环。诚实登记在 [技术债记录](00-项目文档/08-变更与治理/03-技术债记录.md)（TD-001 至 TD-005）。
-- 现在能用它做什么：读设计、审门禁、按里程碑开工。**不能安装运行。**
+### 构建与试用
+
+准备 JDK 21、Python 3.11+、PowerShell 7、Git，设置 ANDROID_HOME。SDK 需要 platform 36、Build Tools 35.0.0、NDK 27.0.12077973、CMake 3.22.1 和 adb。首次构建需在开发机获取依赖及固定版本的 llama.cpp。已有对应干净检出可设置 PHONE_ONLY_LLAMA。应用内不下载模型。
+
+从官方文件页选择 [0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/blob/main/qwen2.5-0.5b-instruct-q4_k_m.gguf) 或 [1.5B](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/main/qwen2.5-1.5b-instruct-q4_k_m.gguf)，将原名文件放在仓库外的目录。连接已授权的 USB 设备，替换下面的设备号和模型目录。
+
+```powershell
+pwsh scripts/verify.ps1 all
+adb -s SERIAL install -r app/build/outputs/apk/debug/app-debug.apk
+python scripts/device.py --serial SERIAL --model 0.5B --import-dir D:/weights
+adb -s SERIAL shell am start com.phoneonly/.MainActivity
+```
+
+在应用中选择模型并检查预算，输入问题后开始生成。导入时先写入仅 shell 可读的临时目录，复制到应用私有目录并删除临时文件，校验 SHA-256 后才启用。再次安装相同签名的调试包可保留模型。卸载应用会清除私有目录。
+
+基准测试另加 `--mode baseline --rounds 5`，需要无 SIM 设备。每轮暂时关闭 Wi-Fi 并启用飞行模式，完成后恢复。保持 USB 在线，不在主力通讯设备上运行。采样数据仅保存在本地 `reports/device/`。每款 5 轮含至少 40 分钟冷却。
 
 ## 为什么做这个
 
@@ -34,17 +47,17 @@ Agent 类应用能碰到的是你的**整个手机**：聊天记录、相册、�
 我们不说「绝对不联网」，因为那种说法不可审计。立场是：**全部出站行为可枚举、可关闭、可核验**，默认策略为 deny。
 
 - 默认无任何出站连接，更新检查默认关闭（同类项目多默认开启，本项目明确反转）。
-- 模型权重由用户侧载（`adb push`）；可选的应用内下载属于用户主动发起的一次性入站获取。
+- 模型权重只通过侧载提供。M1 主变体不声明网络权限。
 - 需要网络的能力（浏览网页、云端语音识别）在离线模式**显式禁用并标注原因**，不静默失败。
-- 无障碍拿到的屏幕内容是最高敏感数据：默认不落盘、落盘即密文、导出需显式授权。
+- M1 未采集屏幕。无障碍与本地记忆的隐私设计待 M2 验证。
 - 已登记的攻击面：端侧权重可被反向提取（LLMXray 类攻击）。这一层无法根治，见[零出网与隐私自证设计](00-项目文档/02-架构设计/04-零出网与隐私自证设计.md)第 4 节。
 
 ## 路线图
 
 | 里程碑 | 目标 | 可观察完成条件 |
 |---|---|---|
-| M0（当前） | 立项与地基 | 公开仓库、文档树、ADR、模块清单、统一验证入口、CI 首跑通过 |
-| M1 | 端侧推理跑通 | 可编译 APK；加载 GGUF 流式出 token；零出网自证检查生效 |
+| M0 | 立项与地基 | 公开仓库、文档树、ADR、模块清单、统一验证入口、CI 首跑通过 |
+| M1（当前） | 端侧推理跑通 | 可编译 APK；加载 GGUF 流式出 token；零出网自证检查生效 |
 | M2 | GUI agent 闭环 | 无障碍感知 → 六原语动作 → 步后校验 → 重规划，跑通 5 步内任务；产出真机延迟与内存峰值实测 |
 | M3 | NPU 与预算优化 | MNN + QNN 按同一契约接入；KV 量化与分层缓存；功耗档位 |
 

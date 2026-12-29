@@ -1,0 +1,9 @@
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories { google(); mavenCentral() }
+}
+rootProject.name = 'phone-only'
+include ':app', ':core-agent', ':engine-contract', ':engine-llamacpp', ':egress-guard'
+project(':core-agent').projectDir = file('core')
+project(':engine-contract').projectDir = file('engine-api')

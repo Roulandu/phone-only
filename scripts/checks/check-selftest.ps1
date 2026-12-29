@@ -204,6 +204,21 @@ try {
     $base = New-BaseFixture (Join-Path $fxRoot 'base')
 
     # ---------- 正向：合规夹具必须全部通过 ----------
+    $test = & python -B (Join-Path $PSScriptRoot 'test_egress.py') 2>&1
+    if ($LASTEXITCODE -ne 0 -or ($test -join ' ') -notmatch 'Ran ([1-9][0-9]*) tests') {
+        Add-Finding $result 'SELF-NET' 'scripts/checks/test_egress.py' ($test -join ' ')
+    } else {
+        $script:PositiveCases += [int]$Matches[1]
+    }
+    $junit = Join-Path $fxRoot 'junit'
+    Assert-Rule 'build/无报告' (Invoke-FixtureCheck 'junit' $junit) 'BLD-003'
+    foreach ($module in 'core','engine-api','egress-guard') {
+        Set-FxText $junit "$module/build/test-results/test/TEST-sample.xml" '<testsuite tests="1" failures="0" skipped="0" errors="0"/>' | Out-Null
+    }
+    Assert-Rule 'build/报告正常' (Invoke-FixtureCheck 'junit' $junit) -ExpectPass
+    Set-FxText $junit 'core/build/test-results/test/TEST-sample.xml' '<testsuite tests="1" failures="0" skipped="1" errors="0"/>' | Out-Null
+    Assert-Rule 'build/全部跳过' (Invoke-FixtureCheck 'junit' $junit) 'BLD-002'
+
     Assert-Rule 'base/docs' (Invoke-FixtureCheck 'docs' $base) -ExpectPass
     Assert-Rule 'base/records' (Invoke-FixtureCheck 'records' $base) -ExpectPass
     Assert-Rule 'base/manifest' (Invoke-FixtureCheck 'manifest' $base) -ExpectPass

@@ -10,7 +10,7 @@
     {
       "id": "MOD-001",
       "name": "core-agent",
-      "status": "planned",
+      "status": "active",
       "milestone": "M1",
       "responsibility": "任务规划、循环控制、技能模板匹配、动作后校验判定；纯 Kotlin，不依赖 Android",
       "paths": ["core/"],
@@ -24,12 +24,12 @@
         "00-项目文档/02-架构设计/05-架构决策/0003-动作空间与受限解码.md"
       ],
       "owner": "Roulandu",
-      "changeRefs": ["CHG-20261228-001"]
+      "changeRefs": ["CHG-20261228-001", "CHG-20261229-001"]
     },
     {
       "id": "MOD-002",
       "name": "engine-contract",
-      "status": "planned",
+      "status": "active",
       "milestone": "M1",
       "responsibility": "InferenceEngine 接口、生成事件与错误模型、资源参数定义、契约测试",
       "paths": ["engine-api/"],
@@ -42,12 +42,12 @@
         "00-项目文档/02-架构设计/05-架构决策/0002-推理引擎选型与集成方式.md"
       ],
       "owner": "Roulandu",
-      "changeRefs": ["CHG-20261228-001"]
+      "changeRefs": ["CHG-20261228-001", "CHG-20261229-001"]
     },
     {
       "id": "MOD-003",
       "name": "engine-llamacpp",
-      "status": "planned",
+      "status": "active",
       "milestone": "M1",
       "responsibility": "llama.cpp 官方 Android 绑定的适配实现（进程内推理、GBNF 语法、取消与超时、资源上限映射）",
       "paths": ["engine-llamacpp/"],
@@ -60,7 +60,7 @@
         "00-项目文档/02-架构设计/05-架构决策/0004-KV缓存与上下文预算.md"
       ],
       "owner": "Roulandu",
-      "changeRefs": ["CHG-20261228-001"]
+      "changeRefs": ["CHG-20261228-001", "CHG-20261229-001"]
     },
     {
       "id": "MOD-004",
@@ -123,7 +123,7 @@
     {
       "id": "MOD-007",
       "name": "egress-guard",
-      "status": "planned",
+      "status": "active",
       "milestone": "M1",
       "responsibility": "零出网自证：依赖与制品扫描、AndroidManifest 权限核对、运行期连接审计、出网台账一致性",
       "paths": ["egress-guard/", "egress-ledger.json"],
@@ -136,12 +136,12 @@
         "00-项目文档/06-测试与质量/03-质量门禁与例外规则.md"
       ],
       "owner": "Roulandu",
-      "changeRefs": ["CHG-20261228-001"]
+      "changeRefs": ["CHG-20261228-001", "CHG-20261229-001"]
     },
     {
       "id": "MOD-008",
       "name": "app-shell",
-      "status": "planned",
+      "status": "active",
       "milestone": "M1",
       "responsibility": "Compose 界面、前台服务、通知渠道、无障碍授权引导、引擎装配入口",
       "paths": ["app/"],
@@ -149,7 +149,7 @@
         "app/src/main/kotlin/com/phoneonly/MainActivity.kt",
         "app/src/main/kotlin/com/phoneonly/AgentForegroundService.kt"
       ],
-      "allowedDependencies": ["MOD-001", "MOD-003", "MOD-005", "MOD-006"],
+      "allowedDependencies": ["MOD-001", "MOD-002", "MOD-003", "MOD-005", "MOD-006", "MOD-007"],
       "forbidden": ["直接依赖具体引擎实现而绕过装配入口", "统计埋点", "崩溃上报 SDK"],
       "requiredTests": ["REG-006", "REG-008"],
       "docs": [
@@ -158,7 +158,7 @@
         "00-项目文档/07-发布与运维/01-构建与发布流程.md"
       ],
       "owner": "Roulandu",
-      "changeRefs": ["CHG-20261228-001"]
+      "changeRefs": ["CHG-20261228-001", "CHG-20261229-001"]
     },
     {
       "id": "MOD-009",
@@ -166,7 +166,7 @@
       "status": "active",
       "milestone": "M0",
       "responsibility": "统一验证入口、分项检查器、正反用例夹具；M0 阶段的已实现代码模块",
-      "paths": ["scripts/"],
+      "paths": ["scripts/", "gradle/", "gradlew", "gradlew.bat", "gradle.properties", "settings.gradle", "build.gradle"],
       "publicEntry": ["scripts/verify.ps1"],
       "allowedDependencies": [],
       "forbidden": ["依赖业务模块", "依赖仓库外的私有服务", "返回未经执行的通过结论"],
@@ -178,7 +178,7 @@
         "00-项目文档/05-开发规范/04-代码质量与技术债规范.md"
       ],
       "owner": "Roulandu",
-      "changeRefs": ["CHG-20261228-001"]
+      "changeRefs": ["CHG-20261228-001", "CHG-20261229-001"]
     },
     {
       "id": "MOD-010",
@@ -198,7 +198,7 @@
         "00-项目文档/08-变更与治理/03-技术债记录.md"
       ],
       "owner": "Roulandu",
-      "changeRefs": ["CHG-20261228-001"]
+      "changeRefs": ["CHG-20261228-001", "CHG-20261229-001"]
     }
   ]
 }

@@ -1,0 +1,250 @@
+APK!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!classes.dex	Filled.Info	1	Compose 图标或 Android 样式名
+APK!classes.dex	Outlined.Info	1	Compose 图标或 Android 样式名
+APK!classes.dex	Rounded.Info	1	Compose 图标或 Android 样式名
+APK!classes.dex	Sharp.Info	1	Compose 图标或 Android 样式名
+APK!classes.dex	TwoTone.Info	1	Compose 图标或 Android 样式名
+APK!classes.dex	com.example	1	类名、包名或调度器标识
+APK!classes.dex	developer.android.com	4	Compose 弃用提示中的说明站点
+APK!classes.dex	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!classes.dex	http://www.w3.org/2000/svg	1	XML 命名空间或模式声明
+APK!classes.dex	https://goo.gle/compose-feedback	1	AndroidX 或 Kotlin 的诊断与迁移说明
+APK!classes.dex	https://issuetracker.google.com/issues/297974033	1	AndroidX 或 Kotlin 的诊断与迁移说明
+APK!classes.dex	https://issuetracker.google.com/issues/300280216	1	AndroidX 或 Kotlin 的诊断与迁移说明
+APK!classes8.dex	Dispatchers.IO	2	类名、包名或调度器标识
+APK!classes8.dex	https://youtrack.jetbrains.com/issue/KT-55980	1	AndroidX 或 Kotlin 的诊断与迁移说明
+APK!classes8.dex	https://youtrack.jetbrains.com/issue/KT-67202	1	AndroidX 或 Kotlin 的诊断与迁移说明
+APK!kotlin/kotlin.kotlin_builtins	https://youtrack.jetbrains.com/issue/KT-46465	1	AndroidX 或 Kotlin 的诊断与迁移说明
+APK!lib/arm64-v8a/libandroidx.graphics.path.so	https://android.googlesource.com/toolchain/llvm-project	1	NDK 编译器版本来源
+APK!lib/arm64-v8a/libphone.so	https://android.googlesource.com/toolchain/llvm-project	2	NDK 编译器版本来源
+APK!lib/arm64-v8a/libphone.so	https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055	1	llama.cpp 的 KV 或 Phi3 诊断文本
+APK!lib/arm64-v8a/libphone.so	https://github.com/ggml-org/llama.cpp/pull/13676	1	llama.cpp 的 KV 或 Phi3 诊断文本
+APK!res/color/vector_tint_color.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/color/vector_tint_theme_color.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/drawable-anydpi-v21/ic_call_answer.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/drawable-anydpi-v21/ic_call_answer_low.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/drawable-anydpi-v21/ic_call_answer_video.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/drawable-anydpi-v21/ic_call_answer_video_low.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/drawable-anydpi-v21/ic_call_decline.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/drawable-anydpi-v21/ic_call_decline_low.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/drawable-v21/notification_action_background.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/drawable/ic_inference.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/drawable/notification_bg.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/drawable/notification_bg_low.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/drawable/notification_icon_background.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/drawable/notification_tile_bg.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/layout-v21/notification_action.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/layout-v21/notification_action_tombstone.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/layout-v21/notification_template_custom_big.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/layout-v21/notification_template_icon_group.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/layout/custom_dialog.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/layout/ime_base_split_test_activity.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/layout/ime_secondary_split_test_activity.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/layout/notification_template_part_chronometer.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!res/layout/notification_template_part_time.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+APK!resources.arsc	TextAppearance.Compat.Notification.Info	1	Compose 图标或 Android 样式名
+androidx.activity:activity-compose:1.10.1!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.activity:activity-compose:1.10.1!META-INF/androidx/activity/activity-compose/LICENSE.txt	http://www.apache.org/licenses/	1	Apache 许可声明
+androidx.activity:activity-compose:1.10.1!lint.jar!androidx/activity/compose/lint/ActivityComposeIssueRegistry.class	https://issuetracker.google.com/issues/new?component=612128	1	构建期 lint 帮助和缺陷提交链接
+androidx.activity:activity-compose:1.10.1!lint.jar!androidx/activity/compose/lint/BackHandlerOnBackPressedDetector.class	https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture#ui-logic	1	构建期 lint 帮助和缺陷提交链接
+androidx.activity:activity-compose:1.10.1!lint.jar!androidx/activity/compose/lint/LocalContextCastIssueDetector.class	android.app	1	类名、包名或调度器标识
+androidx.activity:activity-ktx:1.10.1!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.activity:activity-ktx:1.10.1!META-INF/androidx/activity/activity-ktx/LICENSE.txt	http://www.apache.org/licenses/	1	Apache 许可声明
+androidx.activity:activity:1.10.1!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.activity:activity:1.10.1!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.activity:activity:1.10.1!META-INF/androidx/activity/activity/LICENSE.txt	http://www.apache.org/licenses/	1	Apache 许可声明
+androidx.activity:activity:1.10.1!lint.jar!META-INF/services/com.android.tools.lint.client.api.IssueRegistry	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.activity:activity:1.10.1!lint.jar!androidx/activity/lint/ActivityIssueRegistry.class	https://issuetracker.google.com/issues/new?component=527362	1	构建期 lint 帮助和缺陷提交链接
+androidx.activity:activity:1.10.1!lint.jar!androidx/activity/lint/ActivityResultFragmentVersionDetector.class	https://developer.android.com/training/permissions/requesting#make-the-request	1	构建期 lint 帮助和缺陷提交链接
+androidx.activity:activity:1.10.1!lint.jar!androidx/activity/lint/OnBackPressedDetector.class	https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture#ui-logic	1	构建期 lint 帮助和缺陷提交链接
+androidx.annotation:annotation-experimental:1.4.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.annotation:annotation-experimental:1.4.0!lint.jar!androidx/annotation/experimental/lint/ExperimentalIssueRegistry.class	https://issuetracker.google.com/issues/new?component=459778	1	构建期 lint 帮助和缺陷提交链接
+androidx.arch.core:core-runtime:2.2.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.arch.core:core-runtime:2.2.0!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.autofill:autofill:1.0.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.autofill:autofill:1.0.0!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.compose.animation:animation-android:1.7.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.compose.animation:animation-android:1.7.0!lint.jar!androidx/compose/animation/lint/AnimationIssueRegistry.class	https://issuetracker.google.com/issues/new?component=612128	1	构建期 lint 帮助和缺陷提交链接
+androidx.compose.animation:animation-core-android:1.7.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.compose.animation:animation-core-android:1.7.0!lint.jar!androidx/compose/animation/core/lint/AnimationCoreIssueRegistry.class	https://issuetracker.google.com/issues/new?component=612128	1	构建期 lint 帮助和缺陷提交链接
+androidx.compose.foundation:foundation-android:1.7.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.compose.foundation:foundation-android:1.7.0!classes.jar!androidx/compose/foundation/Indication.class	developer.android.com	1	Compose 弃用提示中的说明站点
+androidx.compose.foundation:foundation-android:1.7.0!classes.jar!androidx/compose/foundation/IndicationInstance.class	developer.android.com	1	Compose 弃用提示中的说明站点
+androidx.compose.foundation:foundation-android:1.7.0!classes.jar!androidx/compose/foundation/IndicationKt.class	developer.android.com	2	Compose 弃用提示中的说明站点
+androidx.compose.foundation:foundation-android:1.7.0!lint.jar!androidx/compose/foundation/lint/FoundationIssueRegistry.class	https://issuetracker.google.com/issues/new?component=612128	1	构建期 lint 帮助和缺陷提交链接
+androidx.compose.foundation:foundation-layout-android:1.7.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.compose.foundation:foundation-layout-android:1.7.0!classes.jar!androidx/compose/foundation/layout/RowColumnMeasurePolicyKt.class	https://issuetracker.google.com/issues/297974033	1	AndroidX 或 Kotlin 的诊断与迁移说明
+androidx.compose.foundation:foundation-layout-android:1.7.0!classes.jar!androidx/compose/foundation/layout/RowColumnMeasurePolicyKt.class	https://issuetracker.google.com/issues/300280216	1	AndroidX 或 Kotlin 的诊断与迁移说明
+androidx.compose.material3:material3-android:1.3.2!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.compose.material3:material3-android:1.3.2!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.compose.material3:material3-android:1.3.2!lint.jar!androidx/compose/material3/lint/Material3IssueRegistry.class	https://issuetracker.google.com/issues/new?component=612128	1	构建期 lint 帮助和缺陷提交链接
+androidx.compose.material3:material3-android:1.3.2!res/values/values.xml	http://schemas.android.com/tools	1	XML 命名空间或模式声明
+androidx.compose.material:material-icons-core-android:1.6.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.compose.material:material-icons-core-android:1.6.0!classes.jar!androidx/compose/material/icons/filled/InfoKt.class	Filled.Info	1	Compose 图标或 Android 样式名
+androidx.compose.material:material-icons-core-android:1.6.0!classes.jar!androidx/compose/material/icons/outlined/InfoKt.class	Outlined.Info	1	Compose 图标或 Android 样式名
+androidx.compose.material:material-icons-core-android:1.6.0!classes.jar!androidx/compose/material/icons/rounded/InfoKt.class	Rounded.Info	1	Compose 图标或 Android 样式名
+androidx.compose.material:material-icons-core-android:1.6.0!classes.jar!androidx/compose/material/icons/sharp/InfoKt.class	Sharp.Info	1	Compose 图标或 Android 样式名
+androidx.compose.material:material-icons-core-android:1.6.0!classes.jar!androidx/compose/material/icons/twotone/InfoKt.class	TwoTone.Info	1	Compose 图标或 Android 样式名
+androidx.compose.material:material-ripple-android:1.7.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.compose.material:material-ripple-android:1.7.0!classes.jar!androidx/compose/material/ripple/RippleKt.class	developer.android.com	1	Compose 弃用提示中的说明站点
+androidx.compose.material:material-ripple-android:1.7.0!classes.jar!androidx/compose/material/ripple/RippleTheme.class	developer.android.com	1	Compose 弃用提示中的说明站点
+androidx.compose.material:material-ripple-android:1.7.0!classes.jar!androidx/compose/material/ripple/RippleThemeKt.class	developer.android.com	1	Compose 弃用提示中的说明站点
+androidx.compose.runtime:runtime-android:1.7.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.compose.runtime:runtime-android:1.7.0!classes.jar!androidx/compose/runtime/ComposerKt.class	https://goo.gle/compose-feedback	1	AndroidX 或 Kotlin 的诊断与迁移说明
+androidx.compose.runtime:runtime-android:1.7.0!lint.jar!androidx/compose/runtime/lint/RuntimeIssueRegistry.class	https://issuetracker.google.com/issues/new?component=612128	1	构建期 lint 帮助和缺陷提交链接
+androidx.compose.runtime:runtime-saveable-android:1.7.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.compose.runtime:runtime-saveable-android:1.7.0!lint.jar!androidx/compose/runtime/saveable/lint/RuntimeSaveableIssueRegistry.class	https://issuetracker.google.com/issues/new?component=612128	1	构建期 lint 帮助和缺陷提交链接
+androidx.compose.ui:ui-android:1.7.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.compose.ui:ui-android:1.7.0!inspector.jar!classes.dex	java.io	1	类名、包名或调度器标识
+androidx.compose.ui:ui-android:1.7.0!inspector.jar!compose_layout_inspection.proto	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.compose.ui:ui-android:1.7.0!inspector.jar!lib/arm64-v8a/libcompose_inspection_jni.so	https://android.googlesource.com/toolchain/llvm-project	1	NDK 编译器版本来源
+androidx.compose.ui:ui-android:1.7.0!inspector.jar!lib/armeabi-v7a/libcompose_inspection_jni.so	https://android.googlesource.com/toolchain/llvm-project	1	NDK 编译器版本来源
+androidx.compose.ui:ui-android:1.7.0!inspector.jar!lib/x86/libcompose_inspection_jni.so	https://android.googlesource.com/toolchain/llvm-project	1	NDK 编译器版本来源
+androidx.compose.ui:ui-android:1.7.0!inspector.jar!lib/x86_64/libcompose_inspection_jni.so	https://android.googlesource.com/toolchain/llvm-project	1	NDK 编译器版本来源
+androidx.compose.ui:ui-android:1.7.0!lint.jar!androidx/compose/ui/lint/UiIssueRegistry.class	https://issuetracker.google.com/issues/new?component=612128	1	构建期 lint 帮助和缺陷提交链接
+androidx.compose.ui:ui-android:1.7.0!proguard.txt	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.compose.ui:ui-android:1.7.0!res/color/vector_tint_color.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.compose.ui:ui-android:1.7.0!res/color/vector_tint_color.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.compose.ui:ui-android:1.7.0!res/color/vector_tint_theme_color.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.compose.ui:ui-android:1.7.0!res/color/vector_tint_theme_color.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.compose.ui:ui-android:1.7.0!res/values/values.xml	http://schemas.android.com/tools	1	XML 命名空间或模式声明
+androidx.compose.ui:ui-geometry-android:1.7.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.compose.ui:ui-graphics-android:1.7.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.compose.ui:ui-graphics-android:1.7.0!classes.jar!androidx/compose/ui/graphics/PathSvgKt.class	http://www.w3.org/2000/svg	1	XML 命名空间或模式声明
+androidx.compose.ui:ui-graphics-android:1.7.0!lint.jar!androidx/compose/ui/graphics/lint/UiGraphicsIssueRegistry.class	https://issuetracker.google.com/issues/new?component=612128	1	构建期 lint 帮助和缺陷提交链接
+androidx.compose.ui:ui-text-android:1.7.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.compose.ui:ui-text-android:1.7.0!lint.jar!androidx/compose/ui/text/lint/UiTextIssueRegistry.class	https://issuetracker.google.com/issues/new?component=779818	1	构建期 lint 帮助和缺陷提交链接
+androidx.compose.ui:ui-unit-android:1.7.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.compose.ui:ui-util-android:1.7.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core-ktx:1.13.1!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core-ktx:1.13.1!classes.jar!META-INF/core-ktx_release.kotlin_module	androidx.core.net	1	类名、包名或调度器标识
+androidx.core:core-viewtree:1.0.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core-viewtree:1.0.0!META-INF/androidx/core/core-viewtree/LICENSE.txt	http://www.apache.org/licenses/	1	Apache 许可声明
+androidx.core:core:1.13.1!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!aidl/android/support/v4/os/ResultReceiver.aidl	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!classes.jar!androidx/core/content/PackageManagerCompat.class	com.example	1	类名、包名或调度器标识
+androidx.core:core:1.13.1!classes.jar!androidx/core/content/pm/ShortcutXmlParser.class	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!classes.jar!androidx/core/content/res/TypedArrayUtils.class	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/drawable-anydpi-v21/ic_call_answer.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/drawable-anydpi-v21/ic_call_answer.xml	http://schemas.android.com/tools	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/drawable-anydpi-v21/ic_call_answer.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/drawable-anydpi-v21/ic_call_answer_low.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/drawable-anydpi-v21/ic_call_answer_low.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/drawable-anydpi-v21/ic_call_answer_video.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/drawable-anydpi-v21/ic_call_answer_video.xml	http://schemas.android.com/tools	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/drawable-anydpi-v21/ic_call_answer_video.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/drawable-anydpi-v21/ic_call_answer_video_low.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/drawable-anydpi-v21/ic_call_answer_video_low.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/drawable-anydpi-v21/ic_call_decline.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/drawable-anydpi-v21/ic_call_decline.xml	http://schemas.android.com/tools	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/drawable-anydpi-v21/ic_call_decline.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/drawable-anydpi-v21/ic_call_decline_low.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/drawable-anydpi-v21/ic_call_decline_low.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/drawable-v21/notification_action_background.xml	http://schemas.android.com/apk/res/android	2	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/drawable-v21/notification_action_background.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/drawable/notification_bg.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/drawable/notification_bg.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/drawable/notification_bg_low.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/drawable/notification_bg_low.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/drawable/notification_icon_background.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/drawable/notification_icon_background.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/drawable/notification_tile_bg.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/drawable/notification_tile_bg.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/layout-v21/notification_action.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/layout-v21/notification_action.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/layout-v21/notification_action_tombstone.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/layout-v21/notification_action_tombstone.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/layout-v21/notification_template_custom_big.xml	TextAppearance.Compat.Notification.Info	1	Compose 图标或 Android 样式名
+androidx.core:core:1.13.1!res/layout-v21/notification_template_custom_big.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/layout-v21/notification_template_custom_big.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/layout-v21/notification_template_icon_group.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/layout-v21/notification_template_icon_group.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/layout/custom_dialog.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/layout/ime_base_split_test_activity.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/layout/ime_base_split_test_activity.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/layout/ime_secondary_split_test_activity.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/layout/ime_secondary_split_test_activity.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/layout/notification_action.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/layout/notification_action.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/layout/notification_action_tombstone.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/layout/notification_action_tombstone.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/layout/notification_template_custom_big.xml	TextAppearance.Compat.Notification.Info	1	Compose 图标或 Android 样式名
+androidx.core:core:1.13.1!res/layout/notification_template_custom_big.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/layout/notification_template_custom_big.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/layout/notification_template_icon_group.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/layout/notification_template_icon_group.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/layout/notification_template_part_chronometer.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/layout/notification_template_part_chronometer.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/layout/notification_template_part_time.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.core:core:1.13.1!res/layout/notification_template_part_time.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.core:core:1.13.1!res/values-v21/values-v21.xml	TextAppearance.Compat.Notification.Info	1	Compose 图标或 Android 样式名
+androidx.core:core:1.13.1!res/values-v21/values-v21.xml	TextAppearance.Material.Notification.Info	1	Compose 图标或 Android 样式名
+androidx.core:core:1.13.1!res/values/values.xml	TextAppearance.Compat.Notification.Info	2	Compose 图标或 Android 样式名
+androidx.customview:customview-poolingcontainer:1.0.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.customview:customview-poolingcontainer:1.0.0!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.emoji2:emoji2:1.3.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.emoji2:emoji2:1.3.0!AndroidManifest.xml	http://schemas.android.com/tools	1	XML 命名空间或模式声明
+androidx.emoji2:emoji2:1.3.0!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.graphics:graphics-path:1.0.1!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.graphics:graphics-path:1.0.1!jni/arm64-v8a/libandroidx.graphics.path.so	https://android.googlesource.com/toolchain/llvm-project	1	NDK 编译器版本来源
+androidx.graphics:graphics-path:1.0.1!jni/armeabi-v7a/libandroidx.graphics.path.so	https://android.googlesource.com/toolchain/llvm-project	1	NDK 编译器版本来源
+androidx.graphics:graphics-path:1.0.1!jni/x86/libandroidx.graphics.path.so	https://android.googlesource.com/toolchain/llvm-project	1	NDK 编译器版本来源
+androidx.graphics:graphics-path:1.0.1!jni/x86_64/libandroidx.graphics.path.so	https://android.googlesource.com/toolchain/llvm-project	1	NDK 编译器版本来源
+androidx.interpolator:interpolator:1.0.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.interpolator:interpolator:1.0.0!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.lifecycle:lifecycle-livedata-core:2.8.3!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.lifecycle:lifecycle-livedata-core:2.8.3!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.lifecycle:lifecycle-livedata-core:2.8.3!lint.jar!androidx/lifecycle/lint/LiveDataCoreIssueRegistry.class	https://issuetracker.google.com/issues/new?component=413132	1	构建期 lint 帮助和缺陷提交链接
+androidx.lifecycle:lifecycle-process:2.8.3!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.lifecycle:lifecycle-process:2.8.3!AndroidManifest.xml	http://schemas.android.com/tools	1	XML 命名空间或模式声明
+androidx.lifecycle:lifecycle-process:2.8.3!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.lifecycle:lifecycle-runtime-android:2.8.3!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.lifecycle:lifecycle-runtime-android:2.8.3!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.lifecycle:lifecycle-runtime-android:2.8.3!lint.jar!androidx/lifecycle/lint/LifecycleRuntimeIssueRegistry.class	https://issuetracker.google.com/issues/new?component=413132	1	构建期 lint 帮助和缺陷提交链接
+androidx.lifecycle:lifecycle-runtime-compose-android:2.8.3!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.lifecycle:lifecycle-runtime-compose-android:2.8.3!proguard.txt	https://issuetracker.google.com/issues/346808608	1	AndroidX 或 Kotlin 的诊断与迁移说明
+androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.3!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.lifecycle:lifecycle-viewmodel-android:2.8.3!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.lifecycle:lifecycle-viewmodel-android:2.8.3!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.3!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.3!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.3!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.profileinstaller:profileinstaller:1.4.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.profileinstaller:profileinstaller:1.4.0!AndroidManifest.xml	http://schemas.android.com/tools	1	XML 命名空间或模式声明
+androidx.profileinstaller:profileinstaller:1.4.0!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.profileinstaller:profileinstaller:1.4.0!META-INF/androidx/profileinstaller/profileinstaller/LICENSE.txt	http://www.apache.org/licenses/	1	Apache 许可声明
+androidx.savedstate:savedstate-ktx:1.2.1!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.savedstate:savedstate-ktx:1.2.1!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.savedstate:savedstate:1.2.1!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.savedstate:savedstate:1.2.1!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.savedstate:savedstate:1.2.1!proguard.txt	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.startup:startup-runtime:1.1.1!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.startup:startup-runtime:1.1.1!AndroidManifest.xml	http://schemas.android.com/tools	1	XML 命名空间或模式声明
+androidx.startup:startup-runtime:1.1.1!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.startup:startup-runtime:1.1.1!lint.jar!androidx/startup/lint/EnsureInitializerMetadataDetector.class	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.startup:startup-runtime:1.1.1!lint.jar!androidx/startup/lint/StartupRuntimeIssueRegistry.class	https://issuetracker.google.com/issues/new?component=823348	1	构建期 lint 帮助和缺陷提交链接
+androidx.tracing:tracing:1.0.0!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.tracing:tracing:1.0.0!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+androidx.versionedparcelable:versionedparcelable:1.1.1!AndroidManifest.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明
+androidx.versionedparcelable:versionedparcelable:1.1.1!AndroidManifest.xml	http://www.apache.org/licenses/LICENSE-2.0	1	Apache 许可声明
+com.google.guava:listenablefuture:1.0!META-INF/maven/com.google.guava/listenablefuture/pom.xml	http://maven.apache.org/POM/4.0.0	2	XML 命名空间或模式声明
+com.google.guava:listenablefuture:1.0!META-INF/maven/com.google.guava/listenablefuture/pom.xml	http://maven.apache.org/maven-v4_0_0.xsd	1	XML 命名空间或模式声明
+com.google.guava:listenablefuture:1.0!META-INF/maven/com.google.guava/listenablefuture/pom.xml	http://www.w3.org/2001/XMLSchema-instance	1	XML 命名空间或模式声明
+org.jetbrains.kotlin:kotlin-stdlib:2.1.21!META-INF/kotlin-stdlib.kotlin_module	https://kotlinlang.org/docs/native-migration-guide.html	1	AndroidX 或 Kotlin 的诊断与迁移说明
+org.jetbrains.kotlin:kotlin-stdlib:2.1.21!META-INF/kotlin-stdlib.kotlin_module	kotlin.io	1	类名、包名或调度器标识
+org.jetbrains.kotlin:kotlin-stdlib:2.1.21!kotlin/jvm/ImplicitlyActualizedByJvmDeclaration.class	https://youtrack.jetbrains.com/issue/KT-67202	1	AndroidX 或 Kotlin 的诊断与迁移说明
+org.jetbrains.kotlin:kotlin-stdlib:2.1.21!kotlin/jvm/internal/PropertyReference.class	https://youtrack.jetbrains.com/issue/KT-55980	1	AndroidX 或 Kotlin 的诊断与迁移说明
+org.jetbrains.kotlin:kotlin-stdlib:2.1.21!kotlin/kotlin.kotlin_builtins	https://youtrack.jetbrains.com/issue/KT-46465	1	AndroidX 或 Kotlin 的诊断与迁移说明
+org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2!META-INF/com.android.tools/r8-upto-3.0.0/coroutines.pro	https://github.com/Kotlin/kotlinx.coroutines/issues/3111	1	AndroidX 或 Kotlin 的诊断与迁移说明
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2!kotlinx/coroutines/InternalForInheritanceCoroutinesApi.class	https://github.com/Kotlin/kotlinx.coroutines/issues	1	AndroidX 或 Kotlin 的诊断与迁移说明
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2!kotlinx/coroutines/scheduling/DefaultIoScheduler.class	Dispatchers.IO	2	类名、包名或调度器标识
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2!kotlinx/coroutines/scheduling/UnlimitedIoScheduler.class	Dispatchers.IO	1	类名、包名或调度器标识
+APK!classes.dex	A::	1	DEX 泛型签名中的类型参数上界前缀
+APK!classes.dex	C::	1	DEX 泛型签名中的类型参数上界前缀
+APK!classes.dex	E::	1	DEX 泛型签名中的类型参数上界前缀
+APK!classes8.dex	A::	1	DEX 泛型签名中的类型参数上界前缀
+APK!classes8.dex	C::	1	DEX 泛型签名中的类型参数上界前缀
+APK!classes8.dex	E::	1	DEX 泛型签名中的类型参数上界前缀
+androidx.compose.ui:ui-android:1.7.0!inspector.jar!classes.dex	C::	1	DEX 泛型签名中的类型参数上界前缀
+androidx.compose.ui:ui-android:1.7.0!inspector.jar!classes.dex	D::	1	DEX 泛型签名中的类型参数上界前缀
