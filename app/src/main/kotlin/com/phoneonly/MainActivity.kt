@@ -22,7 +22,7 @@ import com.phoneonly.engine.llamacpp.LlamaCppEngine
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 
-private data class Ui(val model: Model = Model.SMALL, val busy: Boolean = false,
+internal data class Ui(val model: Model = Model.SMALL, val busy: Boolean = false,
     val message: String = "选择已侧载的模型，检查文件和内存预算。", val output: String = "")
 
 internal object LocalRun {
@@ -30,12 +30,16 @@ internal object LocalRun {
     private val engine = LlamaCppEngine()
     private var token = CancelToken()
     private val ui = MutableStateFlow(Ui())
+    val state: kotlinx.coroutines.flow.StateFlow<Ui> get() = ui
+    val audit = com.phoneonly.egress.EgressAudit()
+    fun txBytes() = android.net.TrafficStats.getUidTxBytes(android.os.Process.myUid())
     fun stop() {
         token.cancelled = true
         scope.launch { engine.cancel() }
     }
-    private fun run(context: Context, model: Model, prompt: String?) {
+    fun run(context: Context, model: Model, prompt: String?) {
         if (ui.value.busy) return
+        val sent = txBytes()
         val app = context.applicationContext
         val service = Intent(app,AgentForegroundService::class.java)
         token = CancelToken()
@@ -67,7 +71,11 @@ internal object LocalRun {
             } finally {
                 engine.release()
                 if (prompt != null) app.stopService(service)
-                ui.value = ui.value.copy(busy = false, message = if (token.cancelled) "已停止" else ui.value.message)
+                ui.value = ui.value.copy(busy = false, message = when {
+                    !audit.noTransmission(sent,txBytes()) -> "发送计数异常或不可用，请检查系统网络统计。"
+                    token.cancelled -> "已停止"
+                    else -> ui.value.message
+                })
             }
         }
     }

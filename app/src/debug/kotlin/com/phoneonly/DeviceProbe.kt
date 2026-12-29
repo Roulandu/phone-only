@@ -3,6 +3,8 @@ package com.phoneonly
 import android.app.Activity
 import android.app.Instrumentation
 import android.os.Bundle
+import android.content.Intent
+import kotlinx.coroutines.flow.first
 import android.os.SystemClock
 import com.phoneonly.core.AgentPlanner
 import com.phoneonly.engine.*
@@ -14,8 +16,10 @@ import java.io.File
 class DeviceProbe : Instrumentation() {
     private var model = Model.SMALL
     private var mode = "baseline"
+    private var tx = -1L
     override fun onCreate(arguments: Bundle?) {
         super.onCreate(arguments)
+        tx = LocalRun.txBytes()
         if (arguments?.getString("model") == "1.5B") model = Model.LARGE
         mode = arguments?.getString("mode") ?: mode
         start()
@@ -26,7 +30,14 @@ class DeviceProbe : Instrumentation() {
         val engine = LlamaCppEngine()
         val code = try {
             runBlocking {
-                try { measure(engine,result) } finally { engine.release() }
+                try {
+                    if (mode == "ui") verifyUi(result) else measure(engine,result)
+                } finally { engine.release() }
+                val after = LocalRun.txBytes()
+                result.putLong("tx_before",tx)
+                result.putLong("tx_after",after)
+                result.putInt("attempts",LocalRun.audit.attempts)
+                check(LocalRun.audit.noTransmission(tx,after))
             }
             Activity.RESULT_OK
         } catch (e: Throwable) {
@@ -34,6 +45,31 @@ class DeviceProbe : Instrumentation() {
             Activity.RESULT_CANCELED
         }
         finish(code,result)
+    }
+
+    private suspend fun verifyUi(result: Bundle) = withTimeout(120000) {
+        val activity = startActivitySync(Intent(targetContext, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        try {
+            waitForIdleSync()
+            suspend fun submit(item: Model, prompt: String?) {
+                withContext(Dispatchers.Main) { LocalRun.run(activity,item,prompt) }
+            }
+            suspend fun done(item: Model): Ui = LocalRun.state.first { !it.busy && it.model == item }
+            submit(Model.SMALL, "用一句话解释飞行模式。")
+            LocalRun.state.first { it.output.isNotBlank() || !it.busy }.let { check(it.busy) { it.message } }
+            withContext(Dispatchers.Main) { LocalRun.stop() }
+            check(done(Model.SMALL).message == "已停止")
+            submit(Model.LARGE,null)
+            val large = done(Model.LARGE)
+            check(large.message.startsWith("GGUF") && large.output.isEmpty())
+            submit(Model.SMALL,"用一句话解释飞行模式。")
+            val final = done(Model.SMALL)
+            check(final.output.isNotBlank() && final.message.startsWith("生成完成")) { final.message }
+            result.putString("outcome","ui-stop-switch-retry")
+        } finally {
+            runOnMainSync { activity.finish() }
+        }
     }
 
     private suspend fun measure(engine: LlamaCppEngine, result: Bundle) {
@@ -51,7 +87,14 @@ class DeviceProbe : Instrumentation() {
         val descriptor = model.describe(targetContext)
         if (mode == "invalid") {
             check(engine.load(descriptor.copy(path=descriptor.path+".missing"),report.limit).error == EngineError.ModelMissing)
-            check(engine.load(descriptor.copy(sha256="invalid"),report.limit).error == EngineError.ModelMissing)
+            val corrupt = File.createTempFile("invalid", ".gguf", targetContext.cacheDir)
+            try {
+                corrupt.writeText("GGUF")
+                val broken = descriptor.copy(path=corrupt.path)
+                check(engine.load(broken,report.limit).error == EngineError.ModelMissing)
+                val hash = com.phoneonly.engine.llamacpp.sha256(corrupt)
+                check(engine.load(broken.copy(sha256=hash),report.limit).error == EngineError.ModelIncompatible)
+            } finally { corrupt.delete() }
             result.putString("outcome","refused-invalid")
             return
         }

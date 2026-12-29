@@ -132,7 +132,7 @@ if __name__ == "__main__":
     parser.add_argument("--serial",required=True)
     parser.add_argument("--model",choices=list(HASHES),default="0.5B")
     parser.add_argument("--import-dir",type=Path)
-    parser.add_argument("--mode",choices=["baseline","budget","invalid","stop","prefill","timeout","grammar"])
+    parser.add_argument("--mode",choices=["baseline","budget","invalid","stop","prefill","timeout","grammar","ui"])
     parser.add_argument("--rounds",type=int,choices=[1,5],default=1)
     opt = parser.parse_args()
     ADB = ["adb","-s",opt.serial]
