@@ -16,7 +16,8 @@ APK!classes8.dex	https://youtrack.jetbrains.com/issue/KT-55980	1	AndroidX 或 Ko
 APK!classes8.dex	https://youtrack.jetbrains.com/issue/KT-67202	1	AndroidX 或 Kotlin 的诊断与迁移说明
 APK!kotlin/kotlin.kotlin_builtins	https://youtrack.jetbrains.com/issue/KT-46465	1	AndroidX 或 Kotlin 的诊断与迁移说明
 APK!lib/arm64-v8a/libandroidx.graphics.path.so	https://android.googlesource.com/toolchain/llvm-project	1	NDK 编译器版本来源
-APK!lib/arm64-v8a/libphone.so	https://android.googlesource.com/toolchain/llvm-project	2	NDK 编译器版本来源
+APK!lib/arm64-v8a/libphone.so!.comment@97961e6ee84f5c8fa633c4157aefd09c930055a0051c6edca590ffaec592abb9	https://android.googlesource.com/toolchain/llvm-project	2	NDK 27.0.12077973 编译器来源 Windows
+APK!lib/arm64-v8a/libphone.so!.comment@3edb2c87b7ce6ad0c2b4c4b8fdac22a06d09f2ab0ab7b80b43e101f9273cae5a	https://android.googlesource.com/toolchain/llvm-project	1	NDK 27.0.12077973 编译器来源 Linux
 APK!lib/arm64-v8a/libphone.so	https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055	1	llama.cpp 的 KV 或 Phi3 诊断文本
 APK!lib/arm64-v8a/libphone.so	https://github.com/ggml-org/llama.cpp/pull/13676	1	llama.cpp 的 KV 或 Phi3 诊断文本
 APK!res/color/vector_tint_color.xml	http://schemas.android.com/apk/res/android	1	XML 命名空间或模式声明

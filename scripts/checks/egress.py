@@ -118,6 +118,12 @@ def archive(source, origin, depth=0):
             if name == "resources.arsc":
                 data = b"\n".join(resource_text(data))
             location = origin + "!" + name
+            if location == "APK!lib/arm64-v8a/libphone.so":
+                start, end = native_comment(data)
+                section = data[start:end]
+                for literal in literals(section):
+                    yield comment_location(section), literal
+                data = data[:start] + b"\0" + data[end:]
             if name.lower().endswith((".jar", ".aar", ".apk", ".zip")):
                 yield from archive(io.BytesIO(data), location, depth+1)
             else:
@@ -165,6 +171,37 @@ def review(hits, reviewed):
             if reviewed.get((name,item)) != count or item == "blocked SDK"]
 
 
+def read_review():
+    reviewed = {}
+    for row in (HERE/"reviewed-text.tsv").read_text(encoding="utf8").splitlines():
+        location, literal, count, reason = row.split("\t")
+        if not reason.strip() or not literal or "*" in literal or literal == "blocked SDK":
+            raise ValueError("invalid review")
+        reviewed[location,literal] = int(count)
+    return reviewed
+
+
+def comment_location(section):
+    return "APK!lib/arm64-v8a/libphone.so!.comment@" + hashlib.sha256(section).hexdigest()
+
+
+def native_comment(data):
+    # ELF64 little-endian. Accept only the non-allocated compiler metadata section.
+    if data[:6] != b"\x7fELF\x02\x01":
+        raise ValueError("unexpected ELF")
+    base, = struct.unpack_from("<Q", data, 40)
+    step, count, index = struct.unpack_from("<HHH", data, 58)
+    names, = struct.unpack_from("<Q", data, base + index*step + 24)
+    for i in range(count):
+        entry = base + i*step
+        offset, kind, flags = struct.unpack_from("<IIQ", data, entry)
+        if data[names+offset:names+offset+9] == b".comment\0" and kind == 1 and not flags & 2:
+            start, length = struct.unpack_from("<QQ", data, entry+24)
+            if length and start+length <= len(data):
+                return start, start+length
+    raise ValueError("missing compiler metadata")
+
+
 def main():
     out = ROOT / "reports"
     out.mkdir(exist_ok=True)
@@ -180,12 +217,7 @@ def main():
     hits = Counter(archive(APK,"APK"))
     for coord,path in actual.items():
         hits.update(archive(path,coord))
-    reviewed = {}
-    for row in (HERE/"reviewed-text.tsv").read_text(encoding="utf8").splitlines():
-        location, literal, count, reason = row.split("\t")
-        if not reason.strip() or not literal or "*" in literal or literal == "blocked SDK":
-            raise ValueError("invalid review")
-        reviewed[location,literal] = int(count)
+    reviewed = read_review()
     errors += review(hits,reviewed)
     report = dict(apkSha256=sha(APK), permissions=sorted(perms), dependencies=sorted(actual),
                   literals=[[*key,n] for key,n in sorted(hits.items())], violations=errors)

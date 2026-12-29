@@ -17,6 +17,18 @@ class GuardTests(unittest.TestCase):
             self.assertTrue(g.review(Counter([altered]),{key:1}))
         self.assertTrue(g.review(Counter([key,key]),{key:1}))
 
+    def test_native_comment(self):
+        url = "https://android.googlesource.com/toolchain/llvm-project"
+        linux = (b"\0Android (12027248, +pgo, +bolt, +lto, +mlgo, based on r522817) clang version "
+                 b"18.0.1 (" + url.encode() + b" d8003a456d14a3deb8054cdaa529ffbf02d9b262)\0Linker: LLD 18.0.1\0")
+        win = linux[:1] + linux[1:].replace(b", +pgo, +bolt, +lto, +mlgo",b"").split(b"Linker")[0] + linux[1:]
+        for comment, count in [(linux,1),(win,2)]:
+            key = (g.comment_location(comment),url)
+            self.assertEqual(g.read_review()[key],count)
+            self.assertTrue(g.review(Counter({key:count+1}),g.read_review()))
+            self.assertNotIn((g.comment_location(comment+b"x"),url),g.read_review())
+            self.assertNotIn(("APK!lib/arm64-v8a/libphone.so",url),g.read_review())
+
     def test_ledger(self):
         valid = dict(schemaVersion=1, defaultPolicy="deny", entries=[])
         self.assertFalse(g.ledger_errors(valid))
