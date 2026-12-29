@@ -50,6 +50,13 @@ data class UiFrame(val window: Int, val step: Int, val nodes: List<Control>) {
         }
     }
 
+    // Reject a mismatched selection. Never rewrite the choice or dispatch a substitute.
+    fun matchesRequest(action: Action, goal: String): Boolean = allows(action) && when (action) {
+        is Action.Type -> action.text==goal.dropLast(1)
+        is Action.Click -> buttons[action.target]?.label==goal
+        else -> true
+    }
+
     fun effect(action: Action, after: UiFrame): Boolean {
         if (!allows(action) || after.window!=window || step!=after.step) return false
         if (action is Action.Submit) return this==after && label(Role.Value)==action.result
@@ -73,8 +80,9 @@ data class UiFrame(val window: Int, val step: Int, val nodes: List<Control>) {
             has(Role.Value) -> "Read the displayed code: "+label(Role.Value)+". Submit this number."
             has(Role.Back) -> "Detail open. Return to the previous page to see the saved code."
             has(Role.Loading) -> "Loading. Wait for the displayed code."
-            fields.isNotEmpty() -> "Choose the group name for "+goal+". Groups: "+options.joinToString(", ")+
-                ". Copy the matching group without the final digit into field "+fields.keys.single()+". Example: TREE3 -> TREE."
+            fields.isNotEmpty() -> "Input field "+fields.keys.single()+". Available groups: "+options.joinToString(", ")+
+                ". Copy the Group field of the user request exactly. Do not include the item number.\n"+
+                "User request: Group="+goal.dropLast(1)+", Item="+goal.last()+".\nGroup ->"
             else -> "Find "+goal+". Copy its button ID. If absent, swipe up.\n"+lines+"\n"+goal+" ->"
         }
         return AgentPlanner.prompt((if (retry) "Last attempt failed. Recheck the current screen.\n" else "")+task)

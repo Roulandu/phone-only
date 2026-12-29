@@ -29,6 +29,23 @@ class UiFrameTest {
         assertThrows(IllegalArgumentException::class.java) { list.copy(nodes=listOf(item,item)) }
     }
 
+    @Test fun wrongChoiceUsesOneRetry() {
+        val screen = UiFrame(6,1,listOf(Control(Role.Field),Control(Role.Option,"AMBER"),Control(Role.Option,"BLUE")))
+        val steps = Steps()
+        assertTrue(steps.begin())
+        val wrong = Action.Type("101","AMBER")
+        assertTrue(screen.allows(wrong))
+        assertFalse(screen.matchesRequest(wrong,"BLUE1"))
+        steps.finish(Outcome.Retry)
+        assertTrue(steps.begin())
+        assertEquals(2,steps.count)
+        val fresh = screen.copy(step=steps.count)
+        assertFalse(fresh.matchesRequest(Action.Type("101","BLUE"),"BLUE1"))
+        assertTrue(fresh.matchesRequest(Action.Type("201","BLUE"),"BLUE1"))
+        assertFalse(list.matchesRequest(hit,"BLUE1"))
+        assertTrue(list.matchesRequest(hit,"BLUE2"))
+    }
+
     @Test fun visibleOptionsLimitInput() {
         val choices = listOf("AMBER","BLUE","GREEN")
         val screen = UiFrame(6,1,listOf(Control(Role.Field))+choices.map { Control(Role.Option,it) })

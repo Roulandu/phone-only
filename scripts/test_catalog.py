@@ -14,6 +14,16 @@ class CatalogEvidenceTest(unittest.TestCase):
         run["steps"][0]["outcome"]="Retry"
         self.assertTrue(catalog.score("browse",run))
 
+    def test_wrong_group_is_replanned_before_dispatch(self):
+        run = self.sample(["type","type","click","back","submit"])
+        first = run["steps"][0]
+        first.update(outcome="Retry",error="choice_mismatch")
+        with self.assertRaises(RuntimeError):
+            catalog.score("search",run)
+        del first["execute_ms"]
+        del first["verify_ms"]
+        self.assertTrue(catalog.score("search",run))
+
     def test_rejects_forged_success(self):
         for kinds in (["submit"], ["type","click","submit"], ["swipe","click","wait","submit"],
                       ["type","click","back","submit","submit","submit"]):

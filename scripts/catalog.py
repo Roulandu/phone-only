@@ -26,6 +26,8 @@ def score(mode,result):
         raise RuntimeError("invalid step count")
     if result["status"]!="success":
         return False
+    if any("execute_ms" in s for s in steps if s.get("error")=="choice_mismatch"):
+        raise RuntimeError("rejected choice must never be dispatched")
     sequence = [s["kind"] for s in steps if s["outcome"]!="Retry"]
     expected = ["type","click","back","submit"] if mode=="search" else ["swipe","click","wait","submit"]
     if (sequence!=expected or steps[-1]["outcome"]!="Verified" or

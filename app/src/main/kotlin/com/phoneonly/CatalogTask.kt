@@ -99,6 +99,10 @@ internal class CatalogTask(
             row.put("error","invalid_action")
             return Outcome.Retry
         }
+        if (!frame.matchesRequest(action,goal)) {
+            row.put("error","choice_mismatch")
+            return Outcome.Retry
+        }
         if (action !is Action.Submit) return perform(action,frame,row)
         val expected = if (mode=="search") listOf("type","click","back") else listOf("swipe","click","wait")
         if (history!=expected || !frame.effect(action,fresh) || fresh.label(Role.Title)!=goal ||
@@ -130,11 +134,6 @@ internal class CatalogTask(
             if (next!=frame) changed=true
             if (accepted && now()-checkStart>=settle && next==previous && frame.effect(action,next)) {
                 row.put("verify_ms",now()-checkStart)
-                if ((action is Action.Click && next.label(Role.Title)!=goal) ||
-                    (action is Action.Type && action.text!=goal.dropLast(1))) {
-                    row.put("error","unexpected_target")
-                    return Outcome.Abort
-                }
                 last=next
                 return Outcome.Changed
             }
