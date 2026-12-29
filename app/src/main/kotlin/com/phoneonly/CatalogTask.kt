@@ -140,7 +140,13 @@ internal class CatalogTask(
             }
             previous = next
         }
-        row.put("verify_ms",now()-checkStart).put("error",if (changed) "unexpected_effect" else "unchanged")
+        val reason = when {
+            !changed -> "unchanged"
+            action is Action.Type && previous?.label(Role.Field)!=action.text -> "field_mismatch"
+            action is Action.Type -> "filter_mismatch"
+            else -> "unexpected_effect"
+        }
+        row.put("verify_ms",now()-checkStart).put("error",reason)
         return if (changed) Outcome.Abort else Outcome.Retry
     }
 }

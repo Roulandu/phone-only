@@ -137,6 +137,11 @@ class CatalogActivity : Activity() {
 
     private fun search() {
         body.addView(label("输入资料组名筛选，再打开目标卡片"))
+        val groups = LinearLayout(this)
+        for (name in Catalog.groups) {
+            groups.addView(label(name,R.id.task_option),LinearLayout.LayoutParams(0,-2,1f))
+        }
+        body.addView(groups)
         val input = EditText(this).apply {
             id = R.id.task_field
             isSingleLine = true

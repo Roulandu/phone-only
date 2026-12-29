@@ -2,12 +2,13 @@ package com.phoneonly.core
 
 import com.phoneonly.engine.GrammarSpec
 
-enum class Role { Field, Item, Scroll, Back, Loading, Title, Value }
+enum class Role { Field, Item, Scroll, Back, Loading, Title, Value, Option }
 
 data class Control(val role: Role, val label: String = "") {
     init {
         val valid = when (role) {
             Role.Field -> "[A-Z]{0,8}"
+            Role.Option -> "[A-Z]{1,8}"
             Role.Item, Role.Title -> "[A-Z0-9]{1,16}"
             Role.Value -> "[0-9]{1,6}"
             else -> ""
@@ -21,7 +22,7 @@ data class UiFrame(val window: Int, val step: Int, val nodes: List<Control>) {
     init {
         require(window >= 0 && step in 1..5 && nodes.size in 1..32)
         require(nodes.distinct().size == nodes.size)
-        val unique = nodes.filter { it.role != Role.Item }
+        val unique = nodes.filter { it.role != Role.Item && it.role != Role.Option }
         require(unique.distinctBy { it.role }.size == unique.size)
     }
 
@@ -29,6 +30,7 @@ data class UiFrame(val window: Int, val step: Int, val nodes: List<Control>) {
     fun label(role: Role) = nodes.singleOrNull { it.role==role }?.label
     private fun has(role: Role) = label(role)!=null
     private val buttons = targets.filterValues { it.role == Role.Item }
+    private val options = nodes.filter { it.role==Role.Option }.map { it.label }.toSet()
     private val fields = targets.filterValues { it.role == Role.Field && it.label.isEmpty() }
     private val context = ContextCheck(true,(buttons+fields).mapValues {
         Target(true,it.value.role==Role.Field,Risk.Safe)
@@ -39,7 +41,8 @@ data class UiFrame(val window: Int, val step: Int, val nodes: List<Control>) {
     fun allows(action: Action): Boolean {
         if (ActionPolicy.permit(action,context)!=Permit.Execute) return false
         return when (action) {
-            is Action.Type -> action.target in fields && action.text.matches(Regex("[A-Z]{1,8}"))
+            is Action.Type -> action.target in fields && action.text.matches(Regex("[A-Z]{1,8}")) &&
+                (options.isEmpty() || action.text in options)
             is Action.Click -> action.target in buttons
             is Action.Swipe -> action.direction=="up" && action.distance=="medium"
             is Action.Wait -> action.ms in setOf(1500,2000)
@@ -70,8 +73,8 @@ data class UiFrame(val window: Int, val step: Int, val nodes: List<Control>) {
             has(Role.Value) -> "Read the displayed code: "+label(Role.Value)+". Submit this number."
             has(Role.Back) -> "Detail open. Return to the previous page to see the saved code."
             has(Role.Loading) -> "Loading. Wait for the displayed code."
-            fields.isNotEmpty() -> "Search for "+goal+". Enter only the letters, without the digit, in field "+
-                fields.keys.single()+". Example: find TREE3, text TREE."
+            fields.isNotEmpty() -> "Choose the group name for "+goal+". Groups: "+options.joinToString(", ")+
+                ". Copy the matching group without the final digit into field "+fields.keys.single()+". Example: TREE3 -> TREE."
             else -> "Find "+goal+". Copy its button ID. If absent, swipe up.\n"+lines+"\n"+goal+" ->"
         }
         return AgentPlanner.prompt((if (retry) "Last attempt failed. Recheck the current screen.\n" else "")+task)
@@ -95,7 +98,7 @@ data class UiFrame(val window: Int, val step: Int, val nodes: List<Control>) {
                 "root" -> line.replace("click | type | swipe | back | wait | submit",choices.joinToString(" | "))
                 "target" -> if (buttons.isEmpty()) line else "target ::= "+ids(buttons.keys)
                 "type" -> if (fields.isEmpty()) line else line.replace(" target "," ("+ids(fields.keys)+") ")
-                    .replaceEndText()
+                    .removeSuffix("text") + (if (options.isEmpty()) freeInput else "("+ids(options)+")")
                 "text" -> "text ::= \"\\\"\" [0-9]{1,6} \"\\\"\""
                 "swipe" -> """swipe ::= "\"swipe\",\"direction\":\"up\",\"distance\":\"medium\"""""
                 "wait" -> """wait ::= "\"wait\",\"ms\":" ("1500" | "2000")"""
@@ -104,5 +107,5 @@ data class UiFrame(val window: Int, val step: Int, val nodes: List<Control>) {
         })
     }
 
-    private fun String.replaceEndText() = removeSuffix("text") + "\"\\\"\" [A-Z]{1,8} \"\\\"\""
+    private val freeInput = "\"\\\"\" [A-Z]{1,8} \"\\\"\""
 }

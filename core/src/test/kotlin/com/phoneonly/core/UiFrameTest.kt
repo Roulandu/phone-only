@@ -29,6 +29,19 @@ class UiFrameTest {
         assertThrows(IllegalArgumentException::class.java) { list.copy(nodes=listOf(item,item)) }
     }
 
+    @Test fun visibleOptionsLimitInput() {
+        val choices = listOf("AMBER","BLUE","GREEN")
+        val screen = UiFrame(6,1,listOf(Control(Role.Field))+choices.map { Control(Role.Option,it) })
+        assertFalse(screen.allows(Action.Type("101","RED")))
+        val grammar = screen.grammar().gbnf.lines().single { it.startsWith("type ::=") }
+        for (choice in choices) {
+            assertTrue(screen.allows(Action.Type("101",choice)))
+            assertTrue(choice in grammar)
+        }
+        assertFalse("RED" in grammar)
+        assertThrows(IllegalArgumentException::class.java) { Control(Role.Option,"A|B") }
+    }
+
     @Test fun filterMustMatch() {
         val input = UiFrame(7,1,listOf(Control(Role.Field)))
         val type = Action.Type("101","BLUE")

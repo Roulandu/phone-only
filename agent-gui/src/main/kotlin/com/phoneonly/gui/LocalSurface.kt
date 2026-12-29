@@ -34,12 +34,13 @@ class LocalSurface(private val service: CalculatorAccess, private val session: S
             }
         }
         if (nodes.isEmpty()) return null
+        if (data.any { it.role==Role.Field } && data.none { it.role==Role.Option }) return null
         return ViewState(UiFrame(w,step,data),nodes)
     }
 
     private fun describe(role: Role, node: Node): Control? {
         val label = when (role) {
-            Role.Item, Role.Title, Role.Field, Role.Value -> node.text?.toString().orEmpty()
+            Role.Item, Role.Title, Role.Field, Role.Value, Role.Option -> node.text?.toString().orEmpty()
             else -> ""
         }
         val required = when (role) {
