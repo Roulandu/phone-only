@@ -25,14 +25,14 @@ internal class CalcTask(
     private val token: CancelToken,
     private val engine: InferenceEngine,
     private val progress: (Int) -> Unit
-) {
-    val metrics = JSONObject()
+) : GuiTask {
+    override val metrics = JSONObject()
     private val events = JSONArray()
     private val steps = Steps()
     private val calc = Calculator(goal)
     private val observer = ScreenPerceptor(access)
     private val executor = ActionExecutor(access)
-    var answer = ""
+    override var answer = ""
         private set
     private var window = -1
     private var lastPanel: Panel? = null
@@ -62,7 +62,7 @@ internal class CalcTask(
         lastPanel = clean
     }
 
-    suspend fun execute(): String {
+    override suspend fun execute(): String {
         metrics.put("steps",events)
         prepare()
         val report = withContext(Dispatchers.IO) { inspect(access,model) }

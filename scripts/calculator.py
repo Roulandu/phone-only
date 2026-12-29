@@ -11,10 +11,10 @@ RAW = d.ROOT / "reports/device/2026-12-29-002-计算器闭环/raw"
 TASKS = ["6x9", "3x7", "8x4", "9x5", "4x6"]
 
 
-def run(goal, model, uid, digest):
+def measure(goal, model, uid, digest, directory, mode=None):
     version = subprocess.check_output(["git","rev-parse","HEAD"],text=True,cwd=d.ROOT).strip()
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-    filename = RAW / f"{stamp}-{model}-{goal}"
+    filename = directory / f"{stamp}-{model}-{goal}"
     if "com.phoneonly/com.phoneonly.gui.CalculatorAccess" not in d.shell("settings get secure enabled_accessibility_services").split(":"):
         raise RuntimeError("manual service authorization required")
     if "mWakefulness=Awake" not in d.shell("dumpsys power | grep mWakefulness="):
@@ -23,7 +23,7 @@ def run(goal, model, uid, digest):
     since = d.shell("date +%s")
     start = time.monotonic()
     d.shell("am start -n com.phoneonly/.BenchActivity --es goal",goal,
-            "--es model",model,"--es run",run_id)
+            "--es model",model,"--es run",run_id,*(["--activity-multiple-task","--es mode",mode] if mode else []))
     samples = []
     result = {}
     while time.monotonic()-start < 260:
@@ -38,6 +38,8 @@ def run(goal, model, uid, digest):
     filename.with_name(filename.name+".log").write_text(log,encoding="utf8")
     record = dict(git=version,apk=digest,model=model,weight=d.HASHES[model],
                   goal=goal,start=stamp,end=time.time(),offline=offline,samples=samples,result=result)
+    if mode:
+        record["mode"] = mode
     filename.with_name(filename.name+".json").write_text(
         json.dumps(record,ensure_ascii=False,indent=2),encoding="utf8")
     print(stamp,model,goal,result,flush=True)
@@ -45,6 +47,11 @@ def run(goal, model, uid, digest):
             or result["tx_before"] != result["tx_after"] or result["tx_after"] < 0
             or result["attempts"] or not result["vault"]):
         raise RuntimeError("missing evidence, audit or storage check failed")
+    return result
+
+
+def run(goal, model, uid, digest):
+    result = measure(goal,model,uid,digest,RAW)
     if result["status"] == "success":
         steps = result["steps"]
         if (len(steps) != 5 or [s["kind"] for s in steps] != ["click"]*4+["submit"]

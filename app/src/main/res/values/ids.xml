@@ -1,0 +1,10 @@
+<resources>
+    <item name="task_scope" type="id"/>
+    <item name="task_field" type="id"/>
+    <item name="task_item" type="id"/>
+    <item name="task_scroll" type="id"/>
+    <item name="task_back" type="id"/>
+    <item name="task_loading" type="id"/>
+    <item name="task_title" type="id"/>
+    <item name="task_value" type="id"/>
+</resources>

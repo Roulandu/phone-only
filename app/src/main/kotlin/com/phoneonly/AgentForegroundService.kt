@@ -42,24 +42,30 @@ class AgentForegroundService : Service() {
         if (CalculatorStatus.busy.value) return START_NOT_STICKY
         started = System.currentTimeMillis()
         startForeground(42,notification("正在设备上生成",true))
-        if (intent?.action == "calculator") {
+        if (intent?.action == "calculator" || intent?.action == "catalog") {
             val model = Model.entries.firstOrNull { it.size == intent.getStringExtra("model") }
             val goal = intent.getStringExtra("goal").orEmpty()
-            if (model != null && goal.matches(Regex("[1-9]×[1-9]")) && !LocalRun.state.value.busy)
-                launchTask(goal,model,intent.getStringExtra("run"))
+            val catalog = intent.action=="catalog"
+            val mode = intent.getStringExtra("mode").orEmpty()
+            val session = intent.getStringExtra("session").orEmpty()
+            val valid = if (catalog) Catalog.valid(goal,mode) && session==Catalog.session
+                else goal.matches(Regex("[1-9]×[1-9]")) && Catalog.session==null
+            if (model != null && valid && !LocalRun.state.value.busy)
+                launchTask(goal,model,intent.getStringExtra("run"),mode,if (catalog) session else null)
             else if (!LocalRun.state.value.busy) stopSelf()
         }
         return START_NOT_STICKY
     }
 
-    private fun launchTask(goal: String, model: Model, run: String?) {
+    private fun launchTask(goal: String, model: Model, run: String?, mode: String, session: String?) {
+        val title = if (session==null) "计算器" else "资料卡"
         val engine = createEngine()
         val token = CancelToken()
         val cancel: () -> Unit = { token.cancelled = true }
         CalculatorStatus.stop = cancel
         CalculatorStatus.busy.value = true
         CalculatorAccess.onLoss = cancel
-        CalculatorStatus.message.value = "正在准备计算器"
+        CalculatorStatus.message.value = "正在准备$title"
         val sent = LocalRun.txBytes()
         scope.launch {
             var metrics = JSONObject()
@@ -67,10 +73,12 @@ class AgentForegroundService : Service() {
             var answer = ""
             try {
                 val access = checkNotNull(CalculatorAccess.active) { "无障碍服务未连接" }
-                val task = CalcTask(access,model,goal,token,engine) {
+                val progress: (Int) -> Unit = {
                     CalculatorStatus.message.value = "第 $it 步，共 5 步"
-                    manager.notify(42,notification("计算器 · 第 $it 步",true))
+                    manager.notify(42,notification("$title · 第 $it 步",true))
                 }
+                val task = if (session==null) CalcTask(access,model,goal,token,engine,progress)
+                    else CatalogTask(access,model,goal,mode,session,token,engine,progress)
                 metrics = task.metrics
                 withContext(Dispatchers.IO) { Vault(this@AgentForegroundService).save("任务中断，未确认完成") }
                 status = withTimeout(240000) { task.execute() }
@@ -85,14 +93,14 @@ class AgentForegroundService : Service() {
             } finally {
                 withContext(NonCancellable) {
                     engine.release()
-                    finishTask(model,run,metrics,status,sent,answer)
+                    finishTask(model,run,metrics,status,sent,answer,title)
                 }
             }
         }
     }
 
     private suspend fun finishTask(model: Model, run: String?, metrics: JSONObject,
-                                   outcome: String, sent: Long, answer: String) {
+                                   outcome: String, sent: Long, answer: String, title: String) {
         var status = outcome
         val peak = peakKib()
         val after = LocalRun.txBytes()
@@ -100,12 +108,12 @@ class AgentForegroundService : Service() {
         if (!LocalRun.audit.noTransmission(sent,after)) status = "audit"
         val count = metrics.optJSONArray("steps")?.length() ?: 0
         val message = when (status) {
-            "success" -> "计算结果 $answer · 已核验 $count 步"
+            "success" -> "$title · 结果 $answer · 已核验 $count 步"
             "budget","memory" -> "内存预算不足，请关闭其他应用"
             "limit" -> "已用完 5 步，未能提交正确结果"
             "blocked" -> "界面与目标不符，已停止"
             "cancelled" -> "任务已取消或授权中断"
-            "error" -> metrics.optString("reason","请检查授权和计算器窗口")
+            "error" -> metrics.optString("reason","请检查授权和任务窗口")
             else -> "第 $count 步中止 · $status"
         }
         metrics.put("status",status).put("id",run).put("peak_kib",peak)

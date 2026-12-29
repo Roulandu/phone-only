@@ -5,4 +5,4 @@
     android:canRetrieveWindowContent="true"
     android:description="@string/calculator_description"
     android:notificationTimeout="50"
-    android:packageNames="com.hihonor.calculator"/>
+    android:packageNames="com.hihonor.calculator,com.phoneonly"/>

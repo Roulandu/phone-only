@@ -26,7 +26,7 @@ internal fun CalculatorCard(activity: Activity, model: Model, busy: Boolean, run
     Surface(shape=RoundedCornerShape(20.dp),modifier=Modifier.fillMaxWidth()) {
         Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
             Text("系统计算器 · 最多五步",style=MaterialTheme.typography.titleMedium)
-            Text("无障碍 → 已下载的服务 → Phone Only · 计算器 → 开启。仅在任务中读取荣耀计算器并操作按键。未开启不能执行，在同一处关闭即中止。",style=MaterialTheme.typography.bodySmall)
+            Text("无障碍 → 已下载的服务 → Phone Only · 计算器 → 开启。仅在任务中操作荣耀计算器或本应用资料页。未开启不能执行，在同一处关闭即中止。",style=MaterialTheme.typography.bodySmall)
             Row {
                 TextButton({ activity.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) },
                     enabled=enabled) { Text("管理无障碍授权") }
@@ -40,7 +40,7 @@ internal fun CalculatorCard(activity: Activity, model: Model, busy: Boolean, run
                 else warning = startCalculation(activity,model,expr)
             },enabled=running || (enabled && expr.matches(Regex("[1-9]×[1-9]"))),
                 modifier=Modifier.fillMaxWidth().height(50.dp)) {
-                Text(if(running) "停止计算" else "清零并启动计算器 · ${model.size}")
+                Text(if(running) "停止任务" else "清零并启动计算器 · ${model.size}")
             }
             Text(warning.ifEmpty { status },style=MaterialTheme.typography.bodyMedium)
         }

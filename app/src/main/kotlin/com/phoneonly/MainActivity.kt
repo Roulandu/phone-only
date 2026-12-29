@@ -109,6 +109,7 @@ internal object LocalRun {
                         }
                     }
                     CalculatorCard(context as android.app.Activity,data.model,data.busy,running)
+                    CatalogCard(context,data.model,!running && !data.busy)
                     Text("文本推理",style=MaterialTheme.typography.titleMedium)
                     OutlinedTextField(input,{ input=it },enabled=!data.busy && !running,label={Text("输入问题")},
                         modifier=Modifier.fillMaxWidth(),minLines=2,shape=RoundedCornerShape(16.dp))

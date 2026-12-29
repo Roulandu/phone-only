@@ -46,6 +46,21 @@ python -B scripts/calculator_report.py (git rev-parse HEAD)
 
 复核旧候选时传入对应完整提交号和 `--apk` 指定当时的 APK。正式组必须完整且唯一。单独执行 `python -B scripts/thermal.py --serial SERIAL` 可采集连续温控样本，使用 7×8，每次独立限制五步，最多 20 次，轮间不冷却。测试期间计算器保持前台，飞行模式开启且 Wi-Fi 关闭。系统热状态达到 2 或电池达到 40 °C 会停止追加任务并返回失败。仅完整组可用同一复核命令加 `--thermal` 统计。
 
+### 通用操作 · 离线资料卡
+
+使用同一个无障碍服务。任务只在用户启动后操作本应用的资料页或指定的计算器。选择 1.5B 和目标资料卡，点击「查找」。输入筛选会从本地列表打开详情，返回摘要后读出编号。滚动查找会向上滚动一页，点击目标后等待模拟加载，再读回编号。使用「停止并返回」或通知栏停止。离开资料页会中止任务。
+
+资料来自应用内置的九张演示卡片。仅使用节点输入、控件滚动与页面内返回。未开放跨应用自由操作或全局手势。测试入口只接收内置目标和两种模式。每次最多五步，提交和重试均计入。1.5B 为主力，0.5B 同序对照。
+
+```powershell
+python -B scripts/catalog.py --serial SERIAL --mode search
+python -B scripts/catalog.py --serial SERIAL --mode browse
+python -B scripts/catalog.py --serial SERIAL --formal
+python -B scripts/catalog.py --summarize (git rev-parse HEAD)
+```
+
+正式组 10 轮，轮间等待至少 10 分钟。保持 USB 在线、无 SIM、平板解锁，测试期间勿手动操作。每轮临时开启飞行模式并关闭 Wi-Fi，结束后恢复。汇总时需保留对应本地 APK 与完整一组证据。详见[通用操作验证记录](00-项目文档/08-变更与治理/02-验证记录/2026-12-29-004-通用界面操作.md)。
+
 ## 为什么做这个
 
 Agent 类应用能碰到的是你的**整个手机**：聊天记录、相册、银行 App 界面。云端方案对这个永远给不出硬承诺 —— 这是端侧唯一可信的差异化。

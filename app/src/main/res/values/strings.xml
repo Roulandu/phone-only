@@ -1,3 +1,3 @@
 <resources>
-    <string name="calculator_description">仅在你启动任务后读取荣耀计算器的按键、算式和结果并点击计算键。可随时停止，关闭服务将终止任务。无云端同步。</string>
+    <string name="calculator_description">仅在你启动任务后操作荣耀计算器或本应用资料页。资料页允许输入筛选词、滚动列表、查看详情与返回。可随时停止，关闭服务将终止任务。无云端同步。</string>
 </resources>
