@@ -1,3 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <instrumentation android:name="com.phoneonly.DeviceProbe" android:targetPackage="com.phoneonly"/>
+    <instrumentation android:name="com.phoneonly.ChoiceProbe" android:targetPackage="com.phoneonly"/>
+    <application>
+        <activity android:name=".BenchActivity" android:permission="android.permission.DUMP"
+            android:exported="true" android:excludeFromRecents="true"/>
+    </application>
 </manifest>

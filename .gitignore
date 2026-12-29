@@ -23,6 +23,8 @@ model-cache/
 build/
 out/
 .gradle/
+.kotlin/
+__pycache__/
 .cxx/
 captures/
 local.properties

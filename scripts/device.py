@@ -98,7 +98,7 @@ def run(mode, model, uid, digest):
     return "outcome=rejected" in output
 
 
-def trial(mode, model):
+def trial(mode, model, runner=run):
     digest = hashlib.sha256(APK.read_bytes()).hexdigest()
     actual = shell("pm path com.phoneonly").splitlines()[0].removeprefix("package:")
     if shell("sha256sum",actual).split()[0] != digest:
@@ -117,7 +117,7 @@ def trial(mode, model):
             raise RuntimeError("offline prerequisites not met")
         if not sim and "feature:android.hardware.telephony" in shell("pm list features").splitlines():
             raise RuntimeError("unknown SIM state")
-        return run(mode,model,uid,digest)
+        return runner(mode,model,uid,digest)
     finally:
         if original[0] == "disabled":
             shell("cmd connectivity airplane-mode disable")

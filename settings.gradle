@@ -7,3 +7,5 @@ rootProject.name = 'phone-only'
 include ':app', ':core-agent', ':engine-contract', ':engine-llamacpp', ':egress-guard'
 project(':core-agent').projectDir = file('core')
 project(':engine-contract').projectDir = file('engine-api')
+include ':agent-gui', ':memory-vault'
+project(':memory-vault').projectDir = file('memory')

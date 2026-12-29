@@ -5,7 +5,7 @@
 
 ## 1. 项目是什么
 
-完全端侧的 Android 大模型 GUI Agent：推理、屏幕数据、记忆全部留在设备内，零上云。当前处于 **M1 开发阶段**，验收以对应验证记录为准。开工顺序见 `00-项目文档/01-项目与需求/01-项目概述.md` 的里程碑表。
+完全端侧的 Android 大模型 GUI Agent：推理、屏幕数据、记忆全部留在设备内，零上云。当前处于 **M2 开发阶段**，验收以对应验证记录为准。开工顺序见 `00-项目文档/01-项目与需求/01-项目概述.md` 的里程碑表。
 
 ## 2. 动手前必读
 
@@ -63,8 +63,8 @@ pwsh .githooks/install.ps1         # 安装共享 hooks（未安装也必须自�
 | 里程碑 | 允许改动 | 明确不做 |
 |---|---|---|
 | M0（已结束） | 文档、`modules.json`、`scripts/`、`.githooks/`、`.github/` | 建 Android 工程目录、写 Kotlin、引入 Gradle |
-| M1（当前） | Gradle 工程、`engine-contract`、`engine-llamacpp`、`egress-guard`、可编译 APK | 无障碍自动化、NPU |
-| M2 | `agent-gui`、`memory-vault`、`app-shell` 完整闭环与真机实测 | 上架分发、端侧训练 |
+| M1 | Gradle 工程、`engine-contract`、`engine-llamacpp`、`egress-guard`、可编译 APK | 无障碍自动化、NPU |
+| M2（当前） | `agent-gui`、`memory-vault`、`app-shell` 完整闭环与真机实测 | 上架分发、端侧训练 |
 | M3 | `engine-mnn` + QNN/NPU、KV 量化与分层、功耗档位 | 未通过实测就切换默认后端 |
 
 跨里程碑提前落码会被门禁拦下。确需提前，先补 ADR 与变更记录，说明理由与回滚方式。

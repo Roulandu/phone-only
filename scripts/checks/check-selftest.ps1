@@ -215,6 +215,12 @@ try {
     foreach ($module in 'core','engine-api','egress-guard') {
         Set-FxText $junit "$module/build/test-results/test/TEST-sample.xml" '<testsuite tests="1" failures="0" skipped="0" errors="0"/>' | Out-Null
     }
+    foreach ($module in 'agent-gui','memory') {
+        Set-FxText $junit "$module/build/test-results/testDebugUnitTest/TEST-sample.xml" '<testsuite tests="1" failures="0" skipped="0" errors="0"/>' | Out-Null
+    }
+    Set-FxText $junit 'agent-gui/build/test-results/testDebugUnitTest/TEST-android.xml' '<testsuite tests="1" failures="1" skipped="0" errors="0"/>' | Out-Null
+    Assert-Rule 'build/Android 变体失败' (Invoke-FixtureCheck 'junit' $junit) 'BLD-002'
+    Set-FxText $junit 'agent-gui/build/test-results/testDebugUnitTest/TEST-android.xml' '<testsuite tests="1" failures="0" skipped="0" errors="0"/>' | Out-Null
     Assert-Rule 'build/报告正常' (Invoke-FixtureCheck 'junit' $junit) -ExpectPass
     Set-FxText $junit 'core/build/test-results/test/TEST-sample.xml' '<testsuite tests="1" failures="0" skipped="1" errors="0"/>' | Out-Null
     Assert-Rule 'build/全部跳过' (Invoke-FixtureCheck 'junit' $junit) 'BLD-002'

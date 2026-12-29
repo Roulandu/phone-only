@@ -1,8 +1,9 @@
 param([Parameter(Mandatory)][string]$RepoRoot,[switch]$Quiet)
 . (Join-Path $PSScriptRoot '../common.ps1')
 $build = New-VerificationResult 'junit'
-foreach ($module in 'core','engine-api','egress-guard') {
-    $files = @(Get-ChildItem "$RepoRoot/$module/build/test-results/test" -ErrorAction SilentlyContinue -Filter 'TEST-*.xml' -File)
+foreach ($module in 'core','engine-api','egress-guard','agent-gui','memory') {
+    $variant = if ($module -in 'agent-gui','memory') { 'testDebugUnitTest' } else { 'test' }
+    $files = @(Get-ChildItem "$RepoRoot/$module/build/test-results/$variant" -ErrorAction SilentlyContinue -Filter 'TEST-*.xml' -File)
     $count = 0
     foreach ($file in $files) {
         $suite = ([xml](Get-Content -LiteralPath $file.FullName -Raw)).testsuite

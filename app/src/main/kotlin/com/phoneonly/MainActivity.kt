@@ -22,8 +22,10 @@ import com.phoneonly.engine.llamacpp.LlamaCppEngine
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 
-internal data class Ui(val model: Model = Model.SMALL, val busy: Boolean = false,
+internal data class Ui(val model: Model = Model.LARGE, val busy: Boolean = false,
     val message: String = "选择已侧载的模型，检查文件和内存预算。", val output: String = "")
+
+internal fun createEngine(): InferenceEngine = LlamaCppEngine()
 
 internal object LocalRun {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -38,7 +40,7 @@ internal object LocalRun {
         scope.launch { engine.cancel() }
     }
     fun run(context: Context, model: Model, prompt: String?) {
-        if (ui.value.busy) return
+        if (ui.value.busy || CalculatorStatus.busy.value) return
         val sent = txBytes()
         val app = context.applicationContext
         val service = Intent(app,AgentForegroundService::class.java)
@@ -82,14 +84,15 @@ internal object LocalRun {
 
     @Composable fun Screen(context: Context) {
         val data by ui.collectAsState()
+        val running by CalculatorStatus.busy.collectAsState()
         var input by remember { mutableStateOf("用一句话解释飞行模式。") }
         MaterialTheme(colorScheme = lightColorScheme(primary=Color(0xFF006B57), background=Color(0xFFF3F6F4))) {
             Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
                 Column(Modifier.safeDrawingPadding().imePadding().verticalScroll(rememberScrollState())
                     .padding(24.dp).widthIn(max = 720.dp),verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Text("PHONE ONLY   /   M1",color=MaterialTheme.colorScheme.primary,
+                    Text("PHONE ONLY   /   M2",color=MaterialTheme.colorScheme.primary,
                         style=MaterialTheme.typography.labelLarge,fontWeight=FontWeight.Bold)
-                    Text("本地推理",style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold)
+                    Text("离线助手",style=MaterialTheme.typography.headlineLarge,fontWeight=FontWeight.Bold)
                     Text("CPU   ·   2048 tokens   ·   KV 未量化",color=Color(0xFF50615B))
                     Surface(shape=RoundedCornerShape(20.dp),color=Color.White,modifier=Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
@@ -97,22 +100,26 @@ internal object LocalRun {
                             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                 Model.entries.forEach { item ->
                                     FilterChip(data.model == item, { run(context,item,null) },
-                                        label={ Text(item.size) },enabled=!data.busy)
+                                        label={ Text(item.size) },enabled=!data.busy && !running)
                                 }
-                                TextButton({ run(context,data.model,null) },enabled=!data.busy) { Text("检查模型") }
+                                TextButton({ run(context,data.model,null) },enabled=!data.busy && !running) { Text("检查模型") }
                             }
                             Text("目标 SHA-256  ·  ${data.model.digest}",style=MaterialTheme.typography.bodySmall)
                             Text(data.message,color=MaterialTheme.colorScheme.primary)
                         }
                     }
-                    OutlinedTextField(input,{ input=it },enabled=!data.busy,label={Text("输入问题")},
+                    CalculatorCard(context as android.app.Activity,data.model,data.busy,running)
+                    Text("文本推理",style=MaterialTheme.typography.titleMedium)
+                    OutlinedTextField(input,{ input=it },enabled=!data.busy && !running,label={Text("输入问题")},
                         modifier=Modifier.fillMaxWidth(),minLines=2,shape=RoundedCornerShape(16.dp))
                     Button({ if(data.busy) stop() else run(context,data.model,input.trim()) },
-                        enabled=data.busy || input.isNotBlank(),modifier=Modifier.fillMaxWidth().height(52.dp)) {
+                        enabled=!running && (data.busy || input.isNotBlank()),modifier=Modifier.fillMaxWidth().height(52.dp)) {
                         Text(if(data.busy) "停止" else "开始离线生成")
                     }
                     Text("模型输出",fontWeight=FontWeight.Bold)
                     Text(data.output.ifEmpty { "生成的内容会逐段显示在这里。" })
+                    VaultCard(context, running || data.busy)
+                    Text("网页浏览、云端语音和在线更新需要联网，离线版已禁用。",style=MaterialTheme.typography.bodySmall)
                 }
             }
         }

@@ -24,7 +24,7 @@
         "00-项目文档/02-架构设计/05-架构决策/0003-动作空间与受限解码.md"
       ],
       "owner": "Roulandu",
-      "changeRefs": ["CHG-20261228-001", "CHG-20261229-001"]
+      "changeRefs": ["CHG-20261228-001", "CHG-20261229-001", "CHG-20261229-002"]
     },
     {
       "id": "MOD-002",
@@ -83,7 +83,7 @@
     {
       "id": "MOD-005",
       "name": "agent-gui",
-      "status": "planned",
+      "status": "active",
       "milestone": "M2",
       "responsibility": "屏幕感知（截图与无障碍节点树压缩为带序号快照）、六原语动作执行、界面稳定等待",
       "paths": ["agent-gui/"],
@@ -100,12 +100,12 @@
         "00-项目文档/02-架构设计/05-架构决策/0005-离线优先交互形态.md"
       ],
       "owner": "Roulandu",
-      "changeRefs": ["CHG-20261228-001"]
+      "changeRefs": ["CHG-20261228-001", "CHG-20261229-002"]
     },
     {
       "id": "MOD-006",
       "name": "memory-vault",
-      "status": "planned",
+      "status": "active",
       "milestone": "M2",
       "responsibility": "任务历史、技能模板与偏好的本地加密存储；导出与备份控制",
       "paths": ["memory/"],
@@ -118,7 +118,7 @@
         "00-项目文档/01-项目与需求/04-平台能力与支持范围.md"
       ],
       "owner": "Roulandu",
-      "changeRefs": ["CHG-20261228-001"]
+      "changeRefs": ["CHG-20261228-001", "CHG-20261229-002"]
     },
     {
       "id": "MOD-007",
@@ -158,7 +158,7 @@
         "00-项目文档/07-发布与运维/01-构建与发布流程.md"
       ],
       "owner": "Roulandu",
-      "changeRefs": ["CHG-20261228-001", "CHG-20261229-001"]
+      "changeRefs": ["CHG-20261228-001", "CHG-20261229-001", "CHG-20261229-002"]
     },
     {
       "id": "MOD-009",
@@ -178,7 +178,7 @@
         "00-项目文档/05-开发规范/04-代码质量与技术债规范.md"
       ],
       "owner": "Roulandu",
-      "changeRefs": ["CHG-20261228-001", "CHG-20261229-001"]
+      "changeRefs": ["CHG-20261228-001", "CHG-20261229-001", "CHG-20261229-002"]
     },
     {
       "id": "MOD-010",
@@ -198,7 +198,7 @@
         "00-项目文档/08-变更与治理/03-技术债记录.md"
       ],
       "owner": "Roulandu",
-      "changeRefs": ["CHG-20261228-001", "CHG-20261229-001"]
+      "changeRefs": ["CHG-20261228-001", "CHG-20261229-001", "CHG-20261229-002"]
     }
   ]
 }
